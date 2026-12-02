@@ -11463,8 +11463,8 @@
 
 
     <script id="embedded-data">
-const ULTIMA_ACTUALIZACION = '2026-12-02 15:10:44';
-const TIMESTAMP_ACTUALIZACION = 1796242244;
+const ULTIMA_ACTUALIZACION = '2026-12-02 15:16:43';
+const TIMESTAMP_ACTUALIZACION = 1796242603;
 const SERVER_DATA = [
   {
     "ASESOR PLANILLA": "MARÍA NANCY BURGOS FIGUEROA",
@@ -77475,6 +77475,20 @@ const SERVER_DATA = [
     "STATUS": "Reportada",
     "NOMINAL APROBADO": 0.0,
     "TIPO_VENDEDOR": "Asesor Directo"
+  },
+  {
+    "ASESOR PLANILLA": "GLORIALNY NAYETH REDONDO VERGARA",
+    "FECHA DE LA VENTA": "1900-01-01",
+    "MES": "NOVIEMBRE",
+    "SEMANA": "SIN ESPECIFICAR",
+    "DIA": "SIN ESPECIFICAR",
+    "NOMINAL VENTA": 184800.0,
+    "VALOR ANUAL": 184800.0,
+    "REGIONAL": "Bogota",
+    "ZONA": "Bogotá",
+    "STATUS": "Reportada",
+    "NOMINAL APROBADO": 0.0,
+    "TIPO_VENDEDOR": "Distri. Autorizados"
   }
 ];
 const PRESUPUESTO_DATA = [
@@ -78590,11 +78604,11 @@ const PRESUPUESTO_DATA = [
     "REGIONAL": "Bogota",
     "ZONA": "Bogotá",
     "PRESUPUESTO": 4800000.0,
-    "LLEVAMOS": 0.0,
-    "CANTIDAD DE VENTAS": 0,
-    "NOS FALTA": 4800000.0,
-    "DEBEMOS HACER DIARIO": -4800000.0,
-    "CUMPLIMIENTO": 0.0,
+    "LLEVAMOS": 184800.0,
+    "CANTIDAD DE VENTAS": 1,
+    "NOS FALTA": 4615200.0,
+    "DEBEMOS HACER DIARIO": -4615200.0,
+    "CUMPLIMIENTO": 4.0,
     "APROBADO": 0.0,
     "TIPO DE ASESOR": "DISTRIBUIDOR AUTORIZADO"
   },
@@ -83569,13 +83583,13 @@ const CANTADAS_ROWS = [
     "SEMILLERO",
     "9%",
     "$4,800,000",
-    "",
-    "",
-    "$4,800,000",
-    "-$4,800,000",
-    "0%",
-    "$0",
-    "0%"
+    "$184,800",
+    "1",
+    "$4,615,200",
+    "-$4,615,200",
+    "4%",
+    "$177,100",
+    "4%"
   ],
   [
     "Yudy Carreño",
@@ -186136,7 +186150,7 @@ const ROTACION_DATA = {
           "tasa_desercion": 20.0,
           "evolucion_ventas": {
             "mes_1": 37,
-            "mes_2": 30
+            "mes_2": 31
           }
         },
         "actual": {
@@ -186222,7 +186236,7 @@ const ROTACION_DATA = {
           "tasa_desercion": 20.0,
           "evolucion_ventas": {
             "mes_1": 37,
-            "mes_2": 30
+            "mes_2": 31
           }
         },
         "actual": {
@@ -188555,15 +188569,15 @@ const ROTACION_DATA = {
       "director": "Yudy Carreño",
       "ventas_antep": 0,
       "ventas_ant": 2,
-      "ventas_act": 0,
-      "total_ventas": 2,
+      "ventas_act": 1,
+      "total_ventas": 3,
       "in_pres_act": true,
       "in_pres_ant": true,
-      "estado": "RETENIDO EN RIESGO",
+      "estado": "RETENIDO ACTIVO",
       "mes_desercion": null,
       "hoja_desercion": null,
-      "badge_type": "riesgo",
-      "diagnostico": "Activo en presupuesto de Noviembre, sin ventas registradas este mes"
+      "badge_type": "activo",
+      "diagnostico": "Activo en presupuesto de Noviembre con 1 contratos vendidos"
     },
     {
       "cedula": "1114149512",
@@ -258169,10 +258183,10 @@ const PRODUCTOS_DATA = {
           "regional": "Bogota",
           "ventas_prod": 87,
           "nominal_prod": 68727600.0,
-          "total_ventas_reg": 194,
-          "total_nominal_reg": 103596444.0,
-          "pct_ventas_mix": 44.8,
-          "pct_nominal_mix": 66.3,
+          "total_ventas_reg": 195,
+          "total_nominal_reg": 103781244.0,
+          "pct_ventas_mix": 44.6,
+          "pct_nominal_mix": 66.2,
           "ticket_promedio": 789972.0,
           "cuota_promedio": 65831.0,
           "top_asesor": "Diego Mauricio Gonzalez Castro"
@@ -258378,10 +258392,10 @@ const PRODUCTOS_DATA = {
           "director": "Yudy Carreño",
           "ventas_prod": 87,
           "nominal_prod": 68727600.0,
-          "total_ventas_zona": 194,
-          "total_nominal_zona": 103596444.0,
-          "pct_ventas_mix": 44.8,
-          "pct_nominal_mix": 66.3,
+          "total_ventas_zona": 195,
+          "total_nominal_zona": 103781244.0,
+          "pct_ventas_mix": 44.6,
+          "pct_nominal_mix": 66.2,
           "ticket_promedio": 789972.0,
           "cuota_promedio": 65831.0
         },
@@ -258704,10 +258718,10 @@ const PRODUCTOS_DATA = {
           "regionales": "Bogota, Meta",
           "ventas_prod": 88,
           "nominal_prod": 69798000.0,
-          "total_ventas_dir": 232,
-          "total_nominal_dir": 122723244.0,
-          "pct_ventas_mix": 37.9,
-          "pct_nominal_mix": 56.9,
+          "total_ventas_dir": 233,
+          "total_nominal_dir": 122908044.0,
+          "pct_ventas_mix": 37.8,
+          "pct_nominal_mix": 56.8,
           "ticket_promedio": 793159.0,
           "cuota_promedio": 66097.0,
           "asesores_vendiendo": 16
@@ -260309,7 +260323,7 @@ const PRODUCTOS_DATA = {
         "aprobadas": 96,
         "pct_aprob": 32.8,
         "asesores_unicos": 87,
-        "pct_penetracion_asesores": 27.9,
+        "pct_penetracion_asesores": 27.8,
         "ventas_directos": 209,
         "ventas_distribuidores": 84,
         "pct_directos": 71.3,
@@ -260524,8 +260538,8 @@ const PRODUCTOS_DATA = {
           "regional": "Bogota",
           "ventas_prod": 3,
           "nominal_prod": 1262844.0,
-          "total_ventas_reg": 194,
-          "total_nominal_reg": 103596444.0,
+          "total_ventas_reg": 195,
+          "total_nominal_reg": 103781244.0,
           "pct_ventas_mix": 1.5,
           "pct_nominal_mix": 1.2,
           "ticket_promedio": 420948.0,
@@ -260746,8 +260760,8 @@ const PRODUCTOS_DATA = {
           "director": "Yudy Carreño",
           "ventas_prod": 3,
           "nominal_prod": 1262844.0,
-          "total_ventas_zona": 194,
-          "total_nominal_zona": 103596444.0,
+          "total_ventas_zona": 195,
+          "total_nominal_zona": 103781244.0,
           "pct_ventas_mix": 1.5,
           "pct_nominal_mix": 1.2,
           "ticket_promedio": 420948.0,
@@ -260942,8 +260956,8 @@ const PRODUCTOS_DATA = {
           "regionales": "Bogota, Meta",
           "ventas_prod": 7,
           "nominal_prod": 2950044.0,
-          "total_ventas_dir": 232,
-          "total_nominal_dir": 122723244.0,
+          "total_ventas_dir": 233,
+          "total_nominal_dir": 122908044.0,
           "pct_ventas_mix": 3.0,
           "pct_nominal_mix": 2.4,
           "ticket_promedio": 421435.0,
@@ -262629,8 +262643,8 @@ const PRODUCTOS_DATA = {
           "regional": "Bogota",
           "ventas_prod": 0,
           "nominal_prod": 0.0,
-          "total_ventas_reg": 194,
-          "total_nominal_reg": 103596444.0,
+          "total_ventas_reg": 195,
+          "total_nominal_reg": 103781244.0,
           "pct_ventas_mix": 0.0,
           "pct_nominal_mix": 0.0,
           "ticket_promedio": 0,
@@ -262855,8 +262869,8 @@ const PRODUCTOS_DATA = {
           "director": "Yudy Carreño",
           "ventas_prod": 0,
           "nominal_prod": 0.0,
-          "total_ventas_zona": 194,
-          "total_nominal_zona": 103596444.0,
+          "total_ventas_zona": 195,
+          "total_nominal_zona": 103781244.0,
           "pct_ventas_mix": 0.0,
           "pct_nominal_mix": 0.0,
           "ticket_promedio": 0,
@@ -263168,8 +263182,8 @@ const PRODUCTOS_DATA = {
           "regionales": "Bogota, Meta",
           "ventas_prod": 0,
           "nominal_prod": 0.0,
-          "total_ventas_dir": 232,
-          "total_nominal_dir": 122723244.0,
+          "total_ventas_dir": 233,
+          "total_nominal_dir": 122908044.0,
           "pct_ventas_mix": 0.0,
           "pct_nominal_mix": 0.0,
           "ticket_promedio": 0,
@@ -263263,7 +263277,7 @@ const PRODUCTOS_DATA = {
         "aprobadas": 224,
         "pct_aprob": 32.0,
         "asesores_unicos": 162,
-        "pct_penetracion_asesores": 51.9,
+        "pct_penetracion_asesores": 51.8,
         "ventas_directos": 516,
         "ventas_distribuidores": 184,
         "pct_directos": 73.7,
@@ -263377,10 +263391,10 @@ const PRODUCTOS_DATA = {
           "regional": "Bogota",
           "ventas_prod": 90,
           "nominal_prod": 69990444.0,
-          "total_ventas_reg": 194,
-          "total_nominal_reg": 103596444.0,
-          "pct_ventas_mix": 46.4,
-          "pct_nominal_mix": 67.6,
+          "total_ventas_reg": 195,
+          "total_nominal_reg": 103781244.0,
+          "pct_ventas_mix": 46.2,
+          "pct_nominal_mix": 67.4,
           "ticket_promedio": 777672.0,
           "cuota_promedio": 64806.0,
           "top_asesor": "Diego Mauricio Gonzalez Castro"
@@ -263586,10 +263600,10 @@ const PRODUCTOS_DATA = {
           "director": "Yudy Carreño",
           "ventas_prod": 90,
           "nominal_prod": 69990444.0,
-          "total_ventas_zona": 194,
-          "total_nominal_zona": 103596444.0,
-          "pct_ventas_mix": 46.4,
-          "pct_nominal_mix": 67.6,
+          "total_ventas_zona": 195,
+          "total_nominal_zona": 103781244.0,
+          "pct_ventas_mix": 46.2,
+          "pct_nominal_mix": 67.4,
           "ticket_promedio": 777672.0,
           "cuota_promedio": 64806.0
         },
@@ -263925,10 +263939,10 @@ const PRODUCTOS_DATA = {
           "regionales": "Bogota, Meta",
           "ventas_prod": 95,
           "nominal_prod": 72748044.0,
-          "total_ventas_dir": 232,
-          "total_nominal_dir": 122723244.0,
-          "pct_ventas_mix": 40.9,
-          "pct_nominal_mix": 59.3,
+          "total_ventas_dir": 233,
+          "total_nominal_dir": 122908044.0,
+          "pct_ventas_mix": 40.8,
+          "pct_nominal_mix": 59.2,
           "ticket_promedio": 765769.0,
           "cuota_promedio": 63814.0,
           "asesores_vendiendo": 18
@@ -266893,9 +266907,9 @@ const PRODUCTOS_DATA = {
       ]
     },
     "global_info": {
-      "total_ventas_mes": 4715,
-      "total_nominal_mes": 1824991268.0,
-      "total_asesores_mes": 312
+      "total_ventas_mes": 4716,
+      "total_nominal_mes": 1825176068.0,
+      "total_asesores_mes": 313
     }
   },
   "anterior": {
