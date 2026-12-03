@@ -1890,6 +1890,27 @@
 
 
 
+        .cruce-mode-pill.dist7m {
+            background: #fffbeb;
+            color: #b45309;
+            border-color: #f59e0b;
+        }
+        .cruce-mode-pill.dist7m:hover:not(.active) {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #d97706;
+        }
+        .cruce-mode-pill.dist7m.active {
+            background: linear-gradient(135deg, #d97706, #b45309) !important;
+            color: #ffffff !important;
+            border-color: #92400e !important;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35) !important;
+        }
+        .cruce-mode-pill.dist7m.active .dist7m-count-badge {
+            background: rgba(255, 255, 255, 0.25) !important;
+            color: #ffffff !important;
+        }
+
         .cruce-mode-pill.proyeccion.active {
 
 
@@ -5056,6 +5077,10 @@
 
                         </button>
 
+                        <button type="button" id="btn-asesor-dist7m" class="cruce-mode-pill dist7m" onclick="switchAsesorMode('dist7m')">
+                            <span>🤝</span> DISTRIBUIDORES &gt; $7M <span id="badge-dist7m-act" class="dist7m-count-badge" style="background: rgba(180,83,9,0.14); color: #92400e; padding: 1px 6px; border-radius: 10px; font-size: 0.72rem; font-weight: 800;"></span>
+                        </button>
+
 
 
                         <button type="button" id="btn-asesor-efectividad" class="cruce-mode-pill efectividad" style="display: none;" onclick="switchAsesorMode('efectividad')">
@@ -7694,6 +7719,10 @@
 
                             <span>📊</span> CUMPLIMIENTO GENERAL
 
+                        </button>
+
+                        <button type="button" id="btn-ant-asesor-dist7m" class="cruce-mode-pill dist7m" onclick="switchAsesorModeAnt('dist7m')">
+                            <span>🤝</span> DISTRIBUIDORES &gt; $7M <span id="badge-dist7m-ant" class="dist7m-count-badge" style="background: rgba(180,83,9,0.14); color: #92400e; padding: 1px 6px; border-radius: 10px; font-size: 0.72rem; font-weight: 800;"></span>
                         </button>
 
 
@@ -11463,8 +11492,8 @@
 
 
     <script id="embedded-data">
-const ULTIMA_ACTUALIZACION = '2026-12-03 09:26:51';
-const TIMESTAMP_ACTUALIZACION = 1796308011;
+const ULTIMA_ACTUALIZACION = '2026-12-03 09:33:07';
+const TIMESTAMP_ACTUALIZACION = 1796308387;
 const SERVER_DATA = [
   {
     "ASESOR PLANILLA": "MARÍA NANCY BURGOS FIGUEROA",
@@ -277457,6 +277486,9 @@ const PRODUCTOS_DATA = {
 
             if (btnGen) btnGen.classList.toggle('active', mode === 'general');
 
+            const btnDist7m = document.getElementById('btn-asesor-dist7m');
+            if (btnDist7m) btnDist7m.classList.toggle('active', mode === 'dist7m');
+
             if (btnEf) btnEf.classList.toggle('active', mode === 'efectividad');
 
             if (btnProy) btnProy.classList.toggle('active', mode === 'proyeccion');
@@ -277617,7 +277649,7 @@ const PRODUCTOS_DATA = {
 
             // Ordenamiento por defecto al cambiar de vista
 
-            if (mode === 'general') {
+            if (mode === 'general' || mode === 'dist7m') {
 
                 pSortState = { col: 'LLEVAMOS', asc: false };
 
@@ -280239,6 +280271,18 @@ const PRODUCTOS_DATA = {
 
             const isRiesgoTotal = (currentAsesorMode === 'riesgototal');
 
+            const isDist7m = (currentAsesorMode === 'dist7m');
+
+            // Actualizar contador dinámico en botón DISTRIBUIDORES > $7M (Mes Actual)
+            const badgeDist7mAct = document.getElementById('badge-dist7m-act');
+            if (badgeDist7mAct && typeof filteredPresupuesto !== 'undefined') {
+                const countDist7m = filteredPresupuesto.filter(r => {
+                    const t = (r["TIPO DE ASESOR"] || '').toUpperCase();
+                    return t.includes('DISTRIBUIDOR') && (r.LLEVAMOS || 0) > 7000000;
+                }).length;
+                badgeDist7mAct.textContent = countDist7m;
+            }
+
 
 
             const diasHabiles = (typeof DATOS_FORMULA !== 'undefined' && DATOS_FORMULA.DIAS_HABILES) ? DATOS_FORMULA.DIAS_HABILES : 25;
@@ -280388,6 +280432,22 @@ const PRODUCTOS_DATA = {
                 }
 
 
+
+            } else if (isDist7m) {
+
+                if (titleEl) {
+
+                    titleEl.innerHTML = '<span>🤝</span> DISTRIBUIDORES CON VENTAS SUPERIORES A $7.000.000';
+
+                    titleEl.style.color = '#b45309';
+
+                }
+
+                if (subEl) {
+
+                    subEl.innerHTML = 'Listado exclusivo de <b>Distribuidores Autorizados</b> cuyo valor nominal realizado supera los <b>$7.000.000</b> en el mes actual.';
+
+                }
 
             } else {
 
@@ -280544,6 +280604,34 @@ const PRODUCTOS_DATA = {
                     `;
 
 
+
+                } else if (isDist7m) {
+
+                    thead.innerHTML = `
+
+                        <tr>
+
+                            <th onclick="sortPresupuesto('NOMBRE ASESOR')">Nombre Asesor ↕</th>
+
+                            <th onclick="sortPresupuesto('REGIONAL')">Regional ↕</th>
+
+                            <th onclick="sortPresupuesto('ZONA')">Zona ↕</th>
+
+                            <th onclick="sortPresupuesto('DIRECTOR')">Director ↕</th>
+
+                            <th onclick="sortPresupuesto('PRESUPUESTO')" class="num">Presupuesto ↕</th>
+
+                            <th onclick="sortPresupuesto('LLEVAMOS')" class="num" style="background: #b45309; color: #ffffff;">Nominal Realizado ↕</th>
+
+                            <th onclick="sortPresupuesto('APROBADO')" class="num" style="background: #047857; color: #ffffff;">Nominal Aprobado ↕</th>
+
+                            <th onclick="sortPresupuesto('CANTIDAD DE VENTAS')" class="num">Cant. Ventas ↕</th>
+
+                            <th onclick="sortPresupuesto('CUMPLIMIENTO')" class="num">% Cumplimiento ↕</th>
+
+                        </tr>
+
+                    `;
 
                 } else {
 
@@ -280749,6 +280837,13 @@ const PRODUCTOS_DATA = {
 
             }
 
+            // Filtro específico para "Distribuidores > $7M"
+            if (isDist7m) {
+                data = data.filter(r => {
+                    return r.TIPO_ASESOR.includes('DISTRIBUIDOR') && r.LLEVAMOS > 7000000;
+                });
+            }
+
 
 
             // Filtro de búsqueda
@@ -280826,6 +280921,14 @@ const PRODUCTOS_DATA = {
                 if (col === 'CUMPLIMIENTO') col = 'PROY_CUMPL';
 
 
+
+            } else if (isDist7m) {
+
+                if (col === 'PROYECCION') col = 'LLEVAMOS';
+
+                if (col === 'PROY_CUMPL') col = 'CUMPLIMIENTO';
+
+                if (col === 'CUMPLIMIENTO_EF') col = 'CUMPLIMIENTO';
 
             } else {
 
@@ -281218,6 +281321,82 @@ const PRODUCTOS_DATA = {
                 `;
 
 
+
+            } else if (isDist7m) {
+
+                // Modo Distribuidores > $7M
+
+                let sumPres = 0, sumLlev = 0, sumAprob = 0, sumVentas = 0;
+
+                data.forEach(r => {
+
+                    sumPres += r.PRESUPUESTO;
+
+                    sumLlev += r.LLEVAMOS;
+
+                    sumAprob += r.APROBADO;
+
+                    sumVentas += r["CANTIDAD DE VENTAS"];
+
+                    const cumpl = r.CUMPLIMIENTO;
+
+                    const badgeClass = cumpl >= 100 ? 'badge-high' : (cumpl >= 70 ? 'badge-mid' : 'badge-low');
+
+                    const tr = document.createElement('tr');
+
+                    tr.innerHTML = `
+
+                        <td style="font-weight: 600;">${r["NOMBRE ASESOR"]} <span style="background: #fef3c7; color: #b45309; font-size: 0.68rem; font-weight: 800; padding: 1px 6px; border-radius: 8px; margin-left: 4px;">DIST</span></td>
+
+                        <td>${r.REGIONAL}</td>
+
+                        <td>${r.ZONA}</td>
+
+                        <td>${r.DIRECTOR}</td>
+
+                        <td class="num">${formatter.format(r.PRESUPUESTO)}</td>
+
+                        <td class="num" style="color: #b45309; font-weight: 800; background-color: #fffbeb;">${formatter.format(r.LLEVAMOS)}</td>
+
+                        <td class="num" style="color: #047857; font-weight: 700;">${formatter.format(r.APROBADO)}</td>
+
+                        <td class="num">${(r["CANTIDAD DE VENTAS"] || 0).toLocaleString()}</td>
+
+                        <td class="num"><span class="badge-cumpl ${badgeClass}">${cumpl.toFixed(1)} %</span></td>
+
+                    `;
+
+                    tbody.appendChild(tr);
+
+                });
+
+                const totCumpl = sumPres > 0 ? (sumLlev / sumPres) * 100 : 0;
+
+                tfoot.innerHTML = `
+
+                    <tr class="totals-row" style="background-color: #fef3c7; border-top: 2px solid #d97706;">
+
+                        <td>TOTAL DISTRIBUIDORES &gt; $7M (${data.length} distribuidores)</td>
+
+                        <td>-</td>
+
+                        <td>-</td>
+
+                        <td>-</td>
+
+                        <td class="num">${formatter.format(sumPres)}</td>
+
+                        <td class="num" style="color: #b45309; font-weight: 900;">${formatter.format(sumLlev)}</td>
+
+                        <td class="num" style="color: #047857; font-weight: 800;">${formatter.format(sumAprob)}</td>
+
+                        <td class="num">${sumVentas.toLocaleString()}</td>
+
+                        <td class="num">${totCumpl.toFixed(1)} %</td>
+
+                    </tr>
+
+                `;
 
             } else {
 
@@ -281783,6 +281962,8 @@ const PRODUCTOS_DATA = {
 
             const btnAsesorGen = document.getElementById('btn-asesor-general');
 
+            const btnAsesorDist7m = document.getElementById('btn-asesor-dist7m');
+
             const btnAsesorEf = document.getElementById('btn-asesor-efectividad');
 
             const btnAsesorProy = document.getElementById('btn-asesor-proyeccion');
@@ -281808,6 +281989,8 @@ const PRODUCTOS_DATA = {
                 // Mostrar los 5 botones de vistas de no cumplimiento debajo de regionales y zonas
 
                 btnAsesorGen.style.display = 'none';
+
+                if (btnAsesorDist7m) btnAsesorDist7m.style.display = 'none';
 
                 btnAsesorEf.style.display = 'none';
 
@@ -281845,6 +282028,8 @@ const PRODUCTOS_DATA = {
 
                     btnAsesorGen.style.display = 'none';
 
+                    if (btnAsesorDist7m) btnAsesorDist7m.style.display = 'none';
+
                     btnAsesorEf.style.display = 'none';
 
                     btnAsesorProy.style.display = 'inline-flex';
@@ -281855,13 +282040,15 @@ const PRODUCTOS_DATA = {
 
                     btnAsesorGen.style.display = 'none';
 
+                    if (btnAsesorDist7m) btnAsesorDist7m.style.display = 'none';
+
                     btnAsesorProy.style.display = 'none';
 
                     btnAsesorEf.style.display = 'inline-flex';
 
                 } else if (cruceMode === 'general') {
 
-                    // Al tocar REALIZADO MES ACTUAL: SOLO CUMPLIMIENTO GENERAL
+                    // Al tocar REALIZADO MES ACTUAL: CUMPLIMIENTO GENERAL + DISTRIBUIDORES > $7M
 
                     btnAsesorEf.style.display = 'none';
 
@@ -281869,9 +282056,13 @@ const PRODUCTOS_DATA = {
 
                     btnAsesorGen.style.display = 'inline-flex';
 
+                    if (btnAsesorDist7m) btnAsesorDist7m.style.display = 'inline-flex';
+
                 } else {
 
                     btnAsesorGen.style.display = 'inline-flex';
+
+                    if (btnAsesorDist7m) btnAsesorDist7m.style.display = 'inline-flex';
 
                     btnAsesorEf.style.display = 'inline-flex';
 
@@ -287136,6 +287327,8 @@ const PRODUCTOS_DATA = {
 
             const btnGen = document.getElementById('btn-ant-asesor-general');
 
+            const btnDist7m = document.getElementById('btn-ant-asesor-dist7m');
+
             const btnEf = document.getElementById('btn-ant-asesor-efectividad');
 
             const btnAntRiesgoTot = document.getElementById('btn-ant-asesor-riesgototal');
@@ -287148,7 +287341,7 @@ const PRODUCTOS_DATA = {
 
 
 
-            const allBtns = [btnGen, btnEf, btnAntRiesgoTot, btnNc, btnConc, btnSinAprob];
+            const allBtns = [btnGen, btnDist7m, btnEf, btnAntRiesgoTot, btnNc, btnConc, btnSinAprob];
 
             allBtns.forEach(b => {
 
@@ -287160,9 +287353,11 @@ const PRODUCTOS_DATA = {
 
             if (cruceMode === 'general') {
 
-                // Solo botón "CUMPLIMIENTO GENERAL"
+                // Botones "CUMPLIMIENTO GENERAL" + "DISTRIBUIDORES > $7M"
 
                 if (btnGen) btnGen.style.display = 'inline-flex';
+
+                if (btnDist7m) btnDist7m.style.display = 'inline-flex';
 
                 switchAsesorModeAnt('general');
 
@@ -289718,6 +289913,9 @@ const PRODUCTOS_DATA = {
 
             if (btnGen) btnGen.classList.toggle('active', mode === 'general');
 
+            const btnDist7mAnt = document.getElementById('btn-ant-asesor-dist7m');
+            if (btnDist7mAnt) btnDist7mAnt.classList.toggle('active', mode === 'dist7m');
+
             if (btnEf) btnEf.classList.toggle('active', mode === 'efectividad');
 
             if (btnAntRiesgoTot) btnAntRiesgoTot.classList.toggle('active', mode === 'riesgototal');
@@ -289798,7 +289996,7 @@ const PRODUCTOS_DATA = {
 
                     pSortStateAnt = { col: 'CUMPLIMIENTO_EF', asc: true };
 
-                } else if (pSortStateAnt.col === 'CUMPLIMIENTO_EF') {
+                } else if (mode === 'dist7m' || pSortStateAnt.col === 'CUMPLIMIENTO_EF') {
 
                     pSortStateAnt = { col: 'LLEVAMOS', asc: false };
 
@@ -290130,6 +290328,18 @@ const PRODUCTOS_DATA = {
 
             const isRiesgoTotal = (currentAsesorModeAnt === 'riesgototal');
 
+            const isDist7m = (currentAsesorModeAnt === 'dist7m');
+
+            // Actualizar contador dinámico en botón DISTRIBUIDORES > $7M (Mes Anterior)
+            const badgeDist7mAnt = document.getElementById('badge-dist7m-ant');
+            if (badgeDist7mAnt && typeof filteredPresupuestoAnt !== 'undefined') {
+                const countDist7mAnt = filteredPresupuestoAnt.filter(r => {
+                    const t = (r["TIPO DE ASESOR"] || '').toUpperCase();
+                    return t.includes('DISTRIBUIDOR') && (r.LLEVAMOS || 0) > 7000000;
+                }).length;
+                badgeDist7mAnt.textContent = countDist7mAnt;
+            }
+
 
 
             const titleEl = document.getElementById('ant-p-table-title');
@@ -290183,6 +290393,22 @@ const PRODUCTOS_DATA = {
                 if (subEl) {
 
                     subEl.innerHTML = 'Filtrado exclusivo: Asesores con <b>Contrato Directo</b> cuyo porcentaje de confirmación (Status: Aprobado, Aprobado Ncp, Aprobado Sc) es <b>inferior al 100%</b> de la meta.';
+
+                }
+
+            } else if (isDist7m) {
+
+                if (titleEl) {
+
+                    titleEl.innerHTML = '<span>🤝</span> DISTRIBUIDORES CON VENTAS SUPERIORES A $7.000.000 (MES ANTERIOR)';
+
+                    titleEl.style.color = '#b45309';
+
+                }
+
+                if (subEl) {
+
+                    subEl.innerHTML = 'Listado exclusivo de <b>Distribuidores Autorizados</b> cuyo valor nominal realizado superó los <b>$7.000.000</b> en el mes anterior.';
 
                 }
 
@@ -290259,6 +290485,34 @@ const PRODUCTOS_DATA = {
                             <th onclick="sortPresupuestoAnt('NOS_FALTA_EF')" class="num">Nos Faltó ↕</th>
 
                             <th onclick="sortPresupuestoAnt('CUMPLIMIENTO_EF')" class="num" style="background: #991b1b; color: #ffffff;">% Cumplimiento Aprobado ↕</th>
+
+                        </tr>
+
+                    `;
+
+                } else if (isDist7m) {
+
+                    thead.innerHTML = `
+
+                        <tr>
+
+                            <th onclick="sortPresupuestoAnt('NOMBRE ASESOR')">Nombre Asesor ↕</th>
+
+                            <th onclick="sortPresupuestoAnt('REGIONAL')">Regional ↕</th>
+
+                            <th onclick="sortPresupuestoAnt('ZONA')">Zona ↕</th>
+
+                            <th onclick="sortPresupuestoAnt('DIRECTOR')">Director ↕</th>
+
+                            <th onclick="sortPresupuestoAnt('PRESUPUESTO')" class="num">Presupuesto ↕</th>
+
+                            <th onclick="sortPresupuestoAnt('LLEVAMOS')" class="num" style="background: #b45309; color: #ffffff;">Nominal Realizado ↕</th>
+
+                            <th onclick="sortPresupuestoAnt('APROBADO')" class="num" style="background: #047857; color: #ffffff;">Nominal Aprobado ↕</th>
+
+                            <th onclick="sortPresupuestoAnt('CANTIDAD DE VENTAS')" class="num">Cant. Ventas ↕</th>
+
+                            <th onclick="sortPresupuestoAnt('CUMPLIMIENTO')" class="num">% Cumplimiento ↕</th>
 
                         </tr>
 
@@ -290366,6 +290620,16 @@ const PRODUCTOS_DATA = {
 
                 rows = rows.filter(r => r.PRESUPUESTO > 0 && r.CUMPLIMIENTO_EF < 100.0);
 
+             else if (isDist7m) {
+
+                rows = rows.filter(r => {
+
+                    const tipo = (r["TIPO DE ASESOR"] || '').toUpperCase();
+
+                    return tipo.includes('DISTRIBUIDOR') && (r.LLEVAMOS || 0) > 7000000;
+
+                });
+
             }
 
 
@@ -290465,6 +290729,32 @@ const PRODUCTOS_DATA = {
                             <td class="num" style="color: #dc2626; font-weight: 700;">- ${formatter.format(Math.abs(r.NOS_FALTA_EF))}</td>
 
                             <td class="num" style="background: #fee2e2; color: #b91c1c; font-weight: 800; text-align: center;">${r.CUMPLIMIENTO_EF.toFixed(1)} %</td>
+
+                        `;
+
+                    } else if (isDist7m) {
+
+                        const badgeClass = r.CUMPLIMIENTO >= 100 ? 'badge-alta' : (r.CUMPLIMIENTO >= 80 ? 'badge-media' : 'badge-baja');
+
+                        tr.innerHTML = `
+
+                            <td><strong>${r["NOMBRE ASESOR"]}</strong> <span style="background: #fef3c7; color: #b45309; font-size: 0.68rem; font-weight: 800; padding: 1px 6px; border-radius: 8px; margin-left: 4px;">DIST</span></td>
+
+                            <td>${r.REGIONAL}</td>
+
+                            <td>${r.ZONA}</td>
+
+                            <td>${r.DIRECTOR}</td>
+
+                            <td class="num">${formatter.format(r.PRESUPUESTO)}</td>
+
+                            <td class="num" style="color: #b45309; font-weight: 800; background-color: #fffbeb;">${formatter.format(r.LLEVAMOS)}</td>
+
+                            <td class="num" style="color: #047857; font-weight: 700;">${formatter.format(r.APROBADO)}</td>
+
+                            <td class="num">${r["CANTIDAD DE VENTAS"]}</td>
+
+                            <td class="num"><span class="badge ${badgeClass}">${(r.CUMPLIMIENTO || 0).toFixed(1)} %</span></td>
 
                         `;
 
@@ -290569,6 +290859,28 @@ const PRODUCTOS_DATA = {
                         <td class="num" style="color: #dc2626;">- ${formatter.format(Math.abs(totDiffEf))}</td>
 
                         <td class="num" style="background: #fca5a5; color: #7f1d1d; font-weight: 900; text-align: center;">${totCumplEf.toFixed(1)} %</td>
+
+                    </tr>
+
+                `;
+
+            } else if (isDist7m) {
+
+                tfoot.innerHTML = `
+
+                    <tr style="background-color: #fef3c7; font-weight: 800; border-top: 2px solid #d97706;">
+
+                        <td colspan="4">TOTALES (${rows.length} Distribuidores &gt; $7M)</td>
+
+                        <td class="num">${formatter.format(totPres)}</td>
+
+                        <td class="num" style="color: #b45309; font-weight: 900;">${formatter.format(totLlev)}</td>
+
+                        <td class="num" style="color: #047857;">${formatter.format(totAprob)}</td>
+
+                        <td class="num">${totCant}</td>
+
+                        <td class="num"><span class="badge ${badgeClassTot}">${totCumpl.toFixed(1)} %</span></td>
 
                     </tr>
 
