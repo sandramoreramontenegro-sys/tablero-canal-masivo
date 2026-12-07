@@ -211308,9 +211308,19 @@ function renderRadiografiaDetailOnly() {
                             Mostrando <strong>${shownList.length} contrato(s)</strong> sin aprobar que representan <strong style="color: #b91c1c;">${radMoney(totalNomShown)}</strong> en nominal por recuperar.
                         </div>
                     </div>
-                    <button type="button" onclick="toggleRadFiltros('${radiografiaState.filtrosPeriod}')" style="padding: 5px 12px; border-radius: 6px; border: 1px solid #dc2626; background: #fff1f2; color: #b91c1c; font-size: 0.76rem; font-weight: 800; cursor: pointer;">
-                        🔼 Ocultar contratos
-                    </button>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                        ${shownList.length > 0 ? `
+                            <button type="button" onclick="copiarRadFiltrosWhatsApp(this)" style="padding: 6px 13px; border-radius: 7px; border: 1.5px solid #2563eb; background: #eff6ff; color: #1d4ed8; font-size: 0.78rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                                📋 Copiar para WhatsApp
+                            </button>
+                            <button type="button" onclick="abrirRadFiltrosWhatsApp(this)" style="padding: 6px 14px; border-radius: 7px; border: none; background: linear-gradient(135deg, #16a34a, #15803d); color: #ffffff; font-size: 0.78rem; font-weight: 800; cursor: pointer; box-shadow: 0 2px 6px rgba(22, 163, 74, 0.28); display: inline-flex; align-items: center; gap: 6px;">
+                                💬 Enviar por WhatsApp
+                            </button>
+                        ` : ''}
+                        <button type="button" onclick="toggleRadFiltros('${radiografiaState.filtrosPeriod}')" style="padding: 6px 12px; border-radius: 7px; border: 1px solid #dc2626; background: #fff1f2; color: #b91c1c; font-size: 0.76rem; font-weight: 800; cursor: pointer;">
+                            🔼 Ocultar contratos
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Píldoras por Estatus / Fase -->
@@ -211534,7 +211544,85 @@ window.setRadDirector = setRadDirector;
 window.onRadFilterChange = onRadFilterChange;
 window.selectRadAdvisor = selectRadAdvisor;
 window.toggleRadFiltros = toggleRadFiltros;
+function buildRadFiltrosWhatsAppText() {
+    const all = (typeof RADIOGRAFIA_DATA !== 'undefined' && Array.isArray(RADIOGRAFIA_DATA.asesores)) ? RADIOGRAFIA_DATA.asesores : [];
+    const adv = all.find(a => a.id === radiografiaState.selectedId);
+    if (!adv) return '';
+
+    const isActPer = (radiografiaState.filtrosPeriod === 'ACT');
+    const rawList = isActPer ? (adv.fc || []) : (adv.fa || []);
+    const shownList = (radiografiaState.filtrosStatus === 'ALL')
+        ? rawList
+        : rawList.filter(item => (item.st || 'Sin Status') === radiografiaState.filtrosStatus);
+    if (!shownList.length) return '';
+
+    const periodTitle = isActPer ? 'MES ACTUAL' : 'MES ANTERIOR';
+    const totalNom = shownList.reduce((acc, x) => acc + (Number(x.n) || 0), 0);
+
+    let txt = `🔎 *CONTRATOS EN FILTRO (${periodTitle})*\n`;
+    txt += `👤 *${adv.nom}* (${adv.zona || ''} - ${adv.reg || ''})\n`;
+    if (radiografiaState.filtrosStatus !== 'ALL') {
+        txt += `🏷️ Fase filtrada: *${radiografiaState.filtrosStatus}*\n`;
+    }
+    txt += `📊 *${shownList.length} contrato(s)* · Por recuperar: *${radMoney(totalNom)}*\n`;
+    txt += `━━━━━━━━━━━━━━━━━━━━\n`;
+
+    shownList.forEach((c, idx) => {
+        txt += `${idx + 1}. *Contrato:* ${c.ct || 'S/N'} | *Valor:* ${radMoney(c.n)}\n`;
+        txt += `   Cliente: ${c.cl || 'Sin nombre'} (CC: ${c.cc || '-'}) | Cel: ${c.cel || '-'}\n`;
+        txt += `   Fase: *${c.st || 'Sin Status'}*${c.nov ? ` | Motivo: ${c.nov}` : ''}\n`;
+    });
+    return txt;
+}
+
+function copiarRadFiltrosWhatsApp(btnEl) {
+    const txt = buildRadFiltrosWhatsAppText();
+    if (!txt) {
+        alert('No hay contratos en filtro para copiar.');
+        return;
+    }
+    const markOk = () => {
+        if (btnEl) {
+            const orig = btnEl.innerHTML;
+            btnEl.innerHTML = '✅ ¡Copiado! Pégalo en WhatsApp';
+            setTimeout(() => { btnEl.innerHTML = orig; }, 2400);
+        }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(markOk).catch(() => { fallbackCopyText(txt); markOk(); });
+    } else {
+        fallbackCopyText(txt);
+        markOk();
+    }
+}
+
+function abrirRadFiltrosWhatsApp(btnEl) {
+    const txt = buildRadFiltrosWhatsAppText();
+    if (!txt) {
+        alert('No hay contratos en filtro para enviar.');
+        return;
+    }
+    // También copiamos al portapapeles por si el listado es muy largo o prefieren pegarlo en un chat ya abierto
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+    }
+    const encoded = encodeURIComponent(txt);
+    if (encoded.length > 3800) {
+        alert('El listado es largo, así que lo copiamos automáticamente al portapapeles. Se abrirá WhatsApp para que solo presiones Pegar (Ctrl+V).');
+        window.open('https://web.whatsapp.com/', '_blank', 'noopener');
+    } else {
+        window.open('https://api.whatsapp.com/send?text=' + encoded, '_blank', 'noopener');
+    }
+    if (btnEl) {
+        const orig = btnEl.innerHTML;
+        btnEl.innerHTML = '✅ Abriendo WhatsApp...';
+        setTimeout(() => { btnEl.innerHTML = orig; }, 2200);
+    }
+}
+
 window.setRadFiltrosStatus = setRadFiltrosStatus;
+window.copiarRadFiltrosWhatsApp = copiarRadFiltrosWhatsApp;
+window.abrirRadFiltrosWhatsApp = abrirRadFiltrosWhatsApp;
 
 
 // =========================================================================
