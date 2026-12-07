@@ -5683,6 +5683,46 @@
 
                     </div>
 
+                    <!-- 📋 TABLA DESPLEGABLE INFERIOR: ASESORES DIRECTOS EN RIESGO DE LA ENTIDAD SELECCIONADA (MES ACTUAL) -->
+                    <div id="conc-drilldown-card" style="display: none; margin-top: 20px; background: #ffffff; border-radius: 12px; padding: 18px 20px; border: 1px solid #fecdd3; border-left: 5px solid #dc2626; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.08);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <h4 id="conc-drilldown-title" style="margin: 0; font-size: 1rem; font-weight: 800; color: #b91c1c;">
+                                    🚨 Asesores Contrato Directo en Riesgo (&lt; 100%)
+                                </h4>
+                                <span id="conc-drilldown-sub" style="font-size: 0.82rem; color: #64748b;">
+                                    Listado de asesores directos con proyección inferior al 100%
+                                </span>
+                            </div>
+                            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                <input type="text" id="conc-drilldown-search" placeholder="🔍 Buscar asesor..." oninput="renderConcDrilldownTableActual()" style="padding: 6px 10px; font-size: 0.8rem; border: 1px solid #cbd5e1; border-radius: 6px; width: 200px;">
+                                <button type="button" onclick="closeConcDrilldownActual()" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #dc2626; background: #fff1f2; color: #b91c1c; font-size: 0.78rem; font-weight: 800; cursor: pointer;">
+                                    ✖ Cerrar detalle
+                                </button>
+                            </div>
+                        </div>
+                        <div style="max-height: 420px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
+                            <table class="table-custom" style="width: 100%; font-size: 0.83rem;">
+                                <thead>
+                                    <tr style="background: #991b1b; color: #ffffff;">
+                                        <th style="width: 38px; text-align: center;">#</th>
+                                        <th>Nombre Asesor</th>
+                                        <th style="text-align: center;">Regional</th>
+                                        <th style="text-align: center;">Zona</th>
+                                        <th style="text-align: center;">Director</th>
+                                        <th class="num" style="text-align: center;">Presupuesto</th>
+                                        <th class="num" style="text-align: center;">Llevamos</th>
+                                        <th class="num" style="text-align: center; background: #7f1d1d;">Proyección Cierre</th>
+                                        <th class="num" style="text-align: center;">Nos Falta Proy.</th>
+                                        <th class="num" style="text-align: center;">% Proyección</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="concDrilldownTbodyAct"></tbody>
+                                <tfoot id="concDrilldownTfootAct"></tfoot>
+                            </table>
+                        </div>
+                    </div>
+
                 </div>
 
 
@@ -8221,6 +8261,46 @@
 
                         </div>
 
+                    </div>
+
+                    <!-- 📋 TABLA DESPLEGABLE INFERIOR: ASESORES DIRECTOS EN INCUMPLIMIENTO DE LA ENTIDAD SELECCIONADA (MES ANTERIOR) -->
+                    <div id="ant-conc-drilldown-card" style="display: none; margin-top: 20px; background: #ffffff; border-radius: 12px; padding: 18px 20px; border: 1px solid #fecdd3; border-left: 5px solid #dc2626; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.08);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <h4 id="ant-conc-drilldown-title" style="margin: 0; font-size: 1rem; font-weight: 800; color: #b91c1c;">
+                                    🚨 Asesores Contrato Directo en Incumplimiento (&lt; 100%) - Mes Anterior
+                                </h4>
+                                <span id="ant-conc-drilldown-sub" style="font-size: 0.82rem; color: #64748b;">
+                                    Listado de asesores directos con aprobación inferior al 100% en mes anterior
+                                </span>
+                            </div>
+                            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                <input type="text" id="ant-conc-drilldown-search" placeholder="🔍 Buscar asesor..." oninput="renderConcDrilldownTableAnt()" style="padding: 6px 10px; font-size: 0.8rem; border: 1px solid #cbd5e1; border-radius: 6px; width: 200px;">
+                                <button type="button" onclick="closeConcDrilldownAnt()" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #dc2626; background: #fff1f2; color: #b91c1c; font-size: 0.78rem; font-weight: 800; cursor: pointer;">
+                                    ✖ Cerrar detalle
+                                </button>
+                            </div>
+                        </div>
+                        <div style="max-height: 420px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
+                            <table class="table-custom" style="width: 100%; font-size: 0.83rem;">
+                                <thead>
+                                    <tr style="background: #991b1b; color: #ffffff;">
+                                        <th style="width: 38px; text-align: center;">#</th>
+                                        <th>Nombre Asesor</th>
+                                        <th style="text-align: center;">Regional</th>
+                                        <th style="text-align: center;">Zona</th>
+                                        <th style="text-align: center;">Director</th>
+                                        <th class="num" style="text-align: center;">Presupuesto</th>
+                                        <th class="num" style="text-align: center;">Valor Realizado</th>
+                                        <th class="num" style="text-align: center; background: #047857;">Valor Aprobado</th>
+                                        <th class="num" style="text-align: center;">Nos Faltó</th>
+                                        <th class="num" style="text-align: center; background: #7f1d1d;">% Aprobado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="antConcDrilldownTbody"></tbody>
+                                <tfoot id="antConcDrilldownTfoot"></tfoot>
+                            </table>
+                        </div>
                     </div>
 
                 </div>
@@ -185225,233 +185305,138 @@ const PRODUCTOS_DATA = {
 
 
 
+        var currentConcDrilldownAct = { type: null, value: null };
+
         function drillDownAsesoresRiesgo(type, val) {
-
             val = (val || '').trim();
-
             if (!val) return;
 
-
-
-            // 1. Limpiar buscador de texto
-
-            const search = document.getElementById('p-search');
-
-            if (search) search.value = '';
-
-
-
-            const selReg = document.getElementById('p-asesor-filter-reg');
-
-            const selZona = document.getElementById('p-asesor-filter-zona');
-
-            const selDir = document.getElementById('p-asesor-filter-dir');
-
-
-
-            const topReg = document.getElementById('p-filter-regional');
-
-            const topZona = document.getElementById('p-filter-zona');
-
-            const topDir = document.getElementById('p-filter-director');
-
-
-
-            if (type === 'regional') {
-
-                // Seleccionar Regional y LIMPIAR Zona y Director
-
-                if (selReg) selReg.value = val;
-
-                if (topReg) topReg.value = val;
-
-
-
-                if (selDir) selDir.value = '';
-
-                if (topDir) topDir.value = '';
-
-
-
-                if (selZona) {
-
-                    selZona.innerHTML = '<option value="">Todas las Zonas</option>';
-
-                    const availableZonas = new Set();
-
-                    rawPresupuesto.forEach(r => {
-
-                        if (r.REGIONAL === val && r.ZONA) availableZonas.add(r.ZONA);
-
-                    });
-
-                    [...availableZonas].sort().forEach(z => {
-
-                        const opt = document.createElement('option');
-
-                        opt.value = z;
-
-                        opt.innerText = z;
-
-                        selZona.appendChild(opt);
-
-                    });
-
-                    selZona.value = '';
-
-                }
-
-                if (topZona) topZona.value = '';
-
-
-
-            } else if (type === 'zona') {
-
-                // Encontrar regional de la zona y LIMPIAR Director
-
-                let matchedReg = '';
-
-                const match = rawPresupuesto.find(r => r.ZONA === val);
-
-                if (match && match.REGIONAL) matchedReg = match.REGIONAL;
-
-
-
-                if (selReg) selReg.value = matchedReg;
-
-                if (topReg) topReg.value = matchedReg;
-
-
-
-                if (selDir) selDir.value = '';
-
-                if (topDir) topDir.value = '';
-
-
-
-                if (selZona) {
-
-                    selZona.innerHTML = '<option value="">Todas las Zonas</option>';
-
-                    const availableZonas = new Set();
-
-                    rawPresupuesto.forEach(r => {
-
-                        if ((!matchedReg || r.REGIONAL === matchedReg) && r.ZONA) availableZonas.add(r.ZONA);
-
-                    });
-
-                    [...availableZonas].sort().forEach(z => {
-
-                        const opt = document.createElement('option');
-
-                        opt.value = z;
-
-                        opt.innerText = z;
-
-                        if (z === val) opt.selected = true;
-
-                        selZona.appendChild(opt);
-
-                    });
-
-                    selZona.value = val;
-
-                }
-
-                if (topZona) topZona.value = val;
-
-
-
-            } else if (type === 'director') {
-
-                // Seleccionar Director y LIMPIAR Regional y Zona
-
-                if (selDir) selDir.value = val;
-
-                if (topDir) topDir.value = val;
-
-
-
-                if (selReg) selReg.value = '';
-
-                if (topReg) topReg.value = '';
-
-
-
-                if (selZona) {
-
-                    selZona.innerHTML = '<option value="">Todas las Zonas</option>';
-
-                    const allZonas = new Set();
-
-                    rawPresupuesto.forEach(r => { if (r.ZONA) allZonas.add(r.ZONA); });
-
-                    [...allZonas].sort().forEach(z => {
-
-                        const opt = document.createElement('option');
-
-                        opt.value = z;
-
-                        opt.innerText = z;
-
-                        selZona.appendChild(opt);
-
-                    });
-
-                    selZona.value = '';
-
-                }
-
-                if (topZona) topZona.value = '';
-
+            // Si vuelve a tocar la misma fila ya abierta, cierra el detalle
+            if (currentConcDrilldownAct.type === type && currentConcDrilldownAct.value === val) {
+                closeConcDrilldownActual();
+                return;
             }
 
+            currentConcDrilldownAct = { type, value: val };
+            const searchEl = document.getElementById('conc-drilldown-search');
+            if (searchEl) searchEl.value = '';
 
+            const card = document.getElementById('conc-drilldown-card');
+            if (card) card.style.display = 'block';
 
-            // 2. Filtrar los datos limpios
+            renderConcentracionView();
+            renderConcDrilldownTableActual();
 
-            const curReg = topReg ? topReg.value : (selReg ? selReg.value : '');
-
-            const curZona = topZona ? topZona.value : (selZona ? selZona.value : '');
-
-            const curDir = topDir ? topDir.value : (selDir ? selDir.value : '');
-
-
-
-            filteredPresupuesto = rawPresupuesto.filter(r => {
-
-                if (curReg && r.REGIONAL !== curReg) return false;
-
-                if (curZona && r.ZONA !== curZona) return false;
-
-                if (curDir && r.DIRECTOR !== curDir) return false;
-
-                return true;
-
-            });
-
-
-
-            // 3. Cambiar a modo 'nocumplen'
-
-            switchAsesorMode(currentNoCumplenSubMode || 'riesgototal');
-
-
-
-            // 4. Desplazar suavemente a la tabla
-
-            setTimeout(() => {
-
-                const searchBox = document.getElementById('p-search');
-
-                if (searchBox) searchBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-            }, 80);
-
+            if (card) {
+                setTimeout(() => {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 60);
+            }
         }
 
+        function closeConcDrilldownActual() {
+            currentConcDrilldownAct = { type: null, value: null };
+            const card = document.getElementById('conc-drilldown-card');
+            if (card) card.style.display = 'none';
+            renderConcentracionView();
+        }
 
+        function renderConcDrilldownTableActual() {
+            const card = document.getElementById('conc-drilldown-card');
+            const tbody = document.getElementById('concDrilldownTbodyAct');
+            const tfoot = document.getElementById('concDrilldownTfootAct');
+            const titleEl = document.getElementById('conc-drilldown-title');
+            const subEl = document.getElementById('conc-drilldown-sub');
+            if (!tbody || !tfoot || !currentConcDrilldownAct.type) return;
+
+            const { type, value } = currentConcDrilldownAct;
+            const diasHabiles = (typeof DATOS_FORMULA !== 'undefined' && DATOS_FORMULA.DIAS_HABILES) ? DATOS_FORMULA.DIAS_HABILES : 25;
+            const diasLaborados = (typeof DATOS_FORMULA !== 'undefined' && DATOS_FORMULA.DIAS_LABORADOS) ? DATOS_FORMULA.DIAS_LABORADOS : 25;
+            const searchTxt = document.getElementById('conc-drilldown-search') ? document.getElementById('conc-drilldown-search').value.toLowerCase().trim() : '';
+
+            const rows = [];
+            rawPresupuesto.forEach(r => {
+                const tipo = (r["TIPO DE ASESOR"] || '').toUpperCase();
+                const pres = r.PRESUPUESTO || 0;
+                const llev = r.LLEVAMOS || 0;
+                const proy = diasLaborados > 0 ? (llev / diasLaborados) * diasHabiles : llev;
+                const proyCumpl = pres > 0 ? (proy / pres * 100) : 0;
+
+                if (!tipo.includes('CONTRATO DIRECTO') || pres <= 0 || proyCumpl >= 100.0) return;
+
+                if (type === 'regional' && (r.REGIONAL || '').trim().toUpperCase() !== value.toUpperCase()) return;
+                if (type === 'zona' && (r.ZONA || '').trim().toUpperCase() !== value.toUpperCase()) return;
+                if (type === 'director' && (r.DIRECTOR || '').trim().toUpperCase() !== value.toUpperCase()) return;
+
+                if (searchTxt) {
+                    const match = (r["NOMBRE ASESOR"] || '').toLowerCase().includes(searchTxt) ||
+                                  (r.ZONA || '').toLowerCase().includes(searchTxt) ||
+                                  (r.DIRECTOR || '').toLowerCase().includes(searchTxt) ||
+                                  (r.REGIONAL || '').toLowerCase().includes(searchTxt);
+                    if (!match) return;
+                }
+
+                rows.push({
+                    ...r,
+                    PRESUPUESTO: pres,
+                    LLEVAMOS: llev,
+                    PROYECCION: proy,
+                    NOS_FALTA_PROY: pres - proy,
+                    PROY_CUMPL: proyCumpl
+                });
+            });
+
+            rows.sort((a, b) => a.PROY_CUMPL - b.PROY_CUMPL || b.NOS_FALTA_PROY - a.NOS_FALTA_PROY);
+
+            const labelTipo = type === 'regional' ? 'Regional' : (type === 'zona' ? 'Zona' : 'Director');
+            if (titleEl) titleEl.innerHTML = `🚨 Asesores Contrato Directo en Riesgo (&lt; 100%) — ${labelTipo}: <span style="color: #1e3a8a;">${value}</span>`;
+            if (subEl) subEl.innerHTML = `Mostrando <strong>${rows.length} asesores directos</strong> en riesgo de incumplimiento en ${labelTipo} <strong>${value}</strong> (ordenados del más crítico al menos crítico).`;
+
+            tbody.innerHTML = '';
+            if (!rows.length) {
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 22px; color: #64748b;">No se encontraron asesores directos con ese filtro.</td></tr>';
+                tfoot.innerHTML = '';
+                return;
+            }
+
+            let sumPres = 0, sumLlev = 0, sumProy = 0;
+            rows.forEach((r, idx) => {
+                sumPres += r.PRESUPUESTO;
+                sumLlev += r.LLEVAMOS;
+                sumProy += r.PROYECCION;
+                const badgeClass = r.PROY_CUMPL >= 70 ? 'badge-mid' : 'badge-low';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="text-align: center; color: #64748b; font-weight: 700;">#${idx + 1}</td>
+                    <td style="font-weight: 700; color: #0f172a;">${r["NOMBRE ASESOR"] || '-'}</td>
+                    <td style="text-align: center;">${r.REGIONAL || '-'}</td>
+                    <td style="text-align: center; color: #475569;">${r.ZONA || '-'}</td>
+                    <td style="text-align: center;">${r.DIRECTOR || '-'}</td>
+                    <td class="num" style="text-align: center;">${formatter.format(r.PRESUPUESTO)}</td>
+                    <td class="num" style="text-align: center; color: #2563eb; font-weight: 700;">${formatter.format(r.LLEVAMOS)}</td>
+                    <td class="num" style="text-align: center; color: #b91c1c; font-weight: 800; background: #fee2e2;">${formatter.format(r.PROYECCION)}</td>
+                    <td class="num" style="text-align: center; color: #991b1b; font-weight: 700;">${formatter.format(r.NOS_FALTA_PROY)}</td>
+                    <td class="num" style="text-align: center;"><span class="badge-cumpl ${badgeClass}">${r.PROY_CUMPL.toFixed(1)} %</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const totFalta = sumPres - sumProy;
+            const totCumpl = sumPres > 0 ? (sumProy / sumPres * 100) : 0;
+            tfoot.innerHTML = `
+                <tr class="totals-row" style="background: #fef2f2; font-weight: 800; border-top: 2px solid #dc2626;">
+                    <td colspan="5" style="text-align: left; color: #991b1b;">TOTAL ${labelTipo.toUpperCase()} ${value.toUpperCase()} (${rows.length} asesores directos en riesgo)</td>
+                    <td class="num" style="text-align: center;">${formatter.format(sumPres)}</td>
+                    <td class="num" style="text-align: center; color: #2563eb;">${formatter.format(sumLlev)}</td>
+                    <td class="num" style="text-align: center; color: #b91c1c; background: #fecaca;">${formatter.format(sumProy)}</td>
+                    <td class="num" style="text-align: center; color: #991b1b;">${formatter.format(totFalta)}</td>
+                    <td class="num" style="text-align: center; color: #991b1b;">${totCumpl.toFixed(1)} %</td>
+                </tr>
+            `;
+        }
+
+        window.closeConcDrilldownActual = closeConcDrilldownActual;
+        window.renderConcDrilldownTableActual = renderConcDrilldownTableActual;
 
         let currentNoCumplenSubMode = 'riesgototal'; // 'riesgototal' | 'nocumplen' | 'concentracion' | 'bajaprod' | 'ceroventas'
 
@@ -185867,6 +185852,10 @@ const PRODUCTOS_DATA = {
                     tr.title = `Haz clic para ver los ${item.count} asesores de ${item.name}`;
 
                     tr.onclick = () => drillDownAsesoresRiesgo('regional', item.name);
+                    if (currentConcDrilldownAct && currentConcDrilldownAct.type === 'regional' && currentConcDrilldownAct.value === item.name) {
+                        tr.style.background = '#eff6ff';
+                        tr.style.borderLeft = '4px solid #2563eb';
+                    }
 
                     tr.innerHTML = `
 
@@ -185947,6 +185936,10 @@ const PRODUCTOS_DATA = {
                     tr.title = `Haz clic para ver los ${item.count} asesores de ${item.name}`;
 
                     tr.onclick = () => drillDownAsesoresRiesgo('zona', item.name);
+                    if (currentConcDrilldownAct && currentConcDrilldownAct.type === 'zona' && currentConcDrilldownAct.value === item.name) {
+                        tr.style.background = '#eff6ff';
+                        tr.style.borderLeft = '4px solid #2563eb';
+                    }
 
                     tr.innerHTML = `
 
@@ -186029,6 +186022,10 @@ const PRODUCTOS_DATA = {
                     tr.title = `Haz clic para ver los ${item.count} asesores de ${item.name}`;
 
                     tr.onclick = () => drillDownAsesoresRiesgo('director', item.name);
+                    if (currentConcDrilldownAct && currentConcDrilldownAct.type === 'director' && currentConcDrilldownAct.value === item.name) {
+                        tr.style.background = '#eff6ff';
+                        tr.style.borderLeft = '4px solid #2563eb';
+                    }
 
                     tr.innerHTML = `
 
@@ -198076,181 +198073,134 @@ const PRODUCTOS_DATA = {
 
 
 
+        var currentConcDrilldownAnt = { type: null, value: null };
+
         function drillDownAsesoresRiesgoAnt(type, val) {
-
             val = (val || '').trim();
-
             if (!val) return;
 
-
-
-            const search = document.getElementById('ant-p-search');
-
-            if (search) search.value = '';
-
-
-
-            const selReg = document.getElementById('ant-asesor-filter-reg');
-
-            const selZona = document.getElementById('ant-asesor-filter-zona');
-
-            const selDir = document.getElementById('ant-asesor-filter-dir');
-
-
-
-            const topReg = document.getElementById('ant-filter-regional');
-
-            const topZona = document.getElementById('ant-filter-zona');
-
-            const topDir = document.getElementById('ant-filter-director');
-
-
-
-            if (type === 'regional') {
-
-                if (selReg) selReg.value = val;
-
-                if (topReg) topReg.value = val;
-
-                if (selDir) selDir.value = '';
-
-                if (topDir) topDir.value = '';
-
-                if (selZona) {
-
-                    selZona.innerHTML = '<option value="">Todas las Zonas</option>';
-
-                    const availableZonas = new Set();
-
-                    rawPresupuestoAnt.forEach(r => {
-
-                        if (r.REGIONAL === val && r.ZONA) availableZonas.add(r.ZONA);
-
-                    });
-
-                    [...availableZonas].sort().forEach(z => {
-
-                        const opt = document.createElement('option');
-
-                        opt.value = z;
-
-                        opt.innerText = z;
-
-                        selZona.appendChild(opt);
-
-                    });
-
-                    selZona.value = '';
-
-                    if (topZona) topZona.value = '';
-
-                }
-
-            } else if (type === 'zona') {
-
-                const matchRow = rawPresupuestoAnt.find(r => r.ZONA === val);
-
-                const regOfZona = matchRow ? matchRow.REGIONAL : '';
-
-                if (selReg) selReg.value = regOfZona;
-
-                if (topReg) topReg.value = regOfZona;
-
-                if (selDir) selDir.value = '';
-
-                if (topDir) topDir.value = '';
-
-                if (selZona) {
-
-                    selZona.innerHTML = '<option value="">Todas las Zonas</option>';
-
-                    const availableZonas = new Set();
-
-                    rawPresupuestoAnt.forEach(r => {
-
-                        if ((!regOfZona || r.REGIONAL === regOfZona) && r.ZONA) availableZonas.add(r.ZONA);
-
-                    });
-
-                    [...availableZonas].sort().forEach(z => {
-
-                        const opt = document.createElement('option');
-
-                        opt.value = z;
-
-                        opt.innerText = z;
-
-                        selZona.appendChild(opt);
-
-                    });
-
-                    selZona.value = val;
-
-                }
-
-                if (topZona) topZona.value = val;
-
-            } else if (type === 'director') {
-
-                const matchRow = rawPresupuestoAnt.find(r => r.DIRECTOR === val);
-
-                const regOfDir = matchRow ? matchRow.REGIONAL : '';
-
-                if (selReg) selReg.value = regOfDir;
-
-                if (topReg) topReg.value = regOfDir;
-
-                if (selDir) selDir.value = val;
-
-                if (topDir) topDir.value = val;
-
-                if (selZona) {
-
-                    selZona.innerHTML = '<option value="">Todas las Zonas</option>';
-
-                    const availableZonas = new Set();
-
-                    rawPresupuestoAnt.forEach(r => {
-
-                        if ((!regOfDir || r.REGIONAL === regOfDir) && r.ZONA) availableZonas.add(r.ZONA);
-
-                    });
-
-                    [...availableZonas].sort().forEach(z => {
-
-                        const opt = document.createElement('option');
-
-                        opt.value = z;
-
-                        opt.innerText = z;
-
-                        selZona.appendChild(opt);
-
-                    });
-
-                    selZona.value = '';
-
-                    if (topZona) topZona.value = '';
-
-                }
-
+            if (currentConcDrilldownAnt.type === type && currentConcDrilldownAnt.value === val) {
+                closeConcDrilldownAnt();
+                return;
             }
 
+            currentConcDrilldownAnt = { type, value: val };
+            const searchEl = document.getElementById('ant-conc-drilldown-search');
+            if (searchEl) searchEl.value = '';
 
+            const card = document.getElementById('ant-conc-drilldown-card');
+            if (card) card.style.display = 'block';
 
-            switchAsesorModeAnt('nocumplen');
+            renderAntConcentracionView();
+            renderConcDrilldownTableAnt();
 
-            applyPresupuestoFiltersAnt();
-
-
-
-            const tbl = document.getElementById('ant-asesor-standard-table-container');
-
-            if (tbl) tbl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
+            if (card) {
+                setTimeout(() => {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 60);
+            }
         }
 
+        function closeConcDrilldownAnt() {
+            currentConcDrilldownAnt = { type: null, value: null };
+            const card = document.getElementById('ant-conc-drilldown-card');
+            if (card) card.style.display = 'none';
+            renderAntConcentracionView();
+        }
 
+        function renderConcDrilldownTableAnt() {
+            const tbody = document.getElementById('antConcDrilldownTbody');
+            const tfoot = document.getElementById('antConcDrilldownTfoot');
+            const titleEl = document.getElementById('ant-conc-drilldown-title');
+            const subEl = document.getElementById('ant-conc-drilldown-sub');
+            if (!tbody || !tfoot || !currentConcDrilldownAnt.type) return;
+
+            const { type, value } = currentConcDrilldownAnt;
+            const searchTxt = document.getElementById('ant-conc-drilldown-search') ? document.getElementById('ant-conc-drilldown-search').value.toLowerCase().trim() : '';
+
+            const rows = [];
+            rawPresupuestoAnt.forEach(r => {
+                const tipo = (r["TIPO DE ASESOR"] || '').toUpperCase();
+                const pres = r.PRESUPUESTO || 0;
+                const llev = r.LLEVAMOS || 0;
+                const aprob = r.APROBADO || 0;
+                const cumplAprob = pres > 0 ? (aprob / pres * 100) : 0;
+
+                if (!tipo.includes('CONTRATO DIRECTO') || pres <= 0 || cumplAprob >= 100.0) return;
+
+                if (type === 'regional' && (r.REGIONAL || '').trim().toUpperCase() !== value.toUpperCase()) return;
+                if (type === 'zona' && (r.ZONA || '').trim().toUpperCase() !== value.toUpperCase()) return;
+                if (type === 'director' && (r.DIRECTOR || '').trim().toUpperCase() !== value.toUpperCase()) return;
+
+                if (searchTxt) {
+                    const match = (r["NOMBRE ASESOR"] || '').toLowerCase().includes(searchTxt) ||
+                                  (r.ZONA || '').toLowerCase().includes(searchTxt) ||
+                                  (r.DIRECTOR || '').toLowerCase().includes(searchTxt) ||
+                                  (r.REGIONAL || '').toLowerCase().includes(searchTxt);
+                    if (!match) return;
+                }
+
+                rows.push({
+                    ...r,
+                    PRESUPUESTO: pres,
+                    LLEVAMOS: llev,
+                    APROBADO: aprob,
+                    NOS_FALTO: pres - aprob,
+                    CUMPL_APROB: cumplAprob
+                });
+            });
+
+            rows.sort((a, b) => a.CUMPL_APROB - b.CUMPL_APROB || b.NOS_FALTO - a.NOS_FALTO);
+
+            const labelTipo = type === 'regional' ? 'Regional' : (type === 'zona' ? 'Zona' : 'Director');
+            if (titleEl) titleEl.innerHTML = `🚨 Asesores Contrato Directo en Incumplimiento (&lt; 100%) — ${labelTipo}: <span style="color: #1e3a8a;">${value}</span> (Mes Anterior)`;
+            if (subEl) subEl.innerHTML = `Mostrando <strong>${rows.length} asesores directos</strong> que no cumplieron al 100% en ${labelTipo} <strong>${value}</strong> (ordenados del menor al mayor % aprobado).`;
+
+            tbody.innerHTML = '';
+            if (!rows.length) {
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 22px; color: #64748b;">No se encontraron asesores directos con ese filtro.</td></tr>';
+                tfoot.innerHTML = '';
+                return;
+            }
+
+            let sumPres = 0, sumLlev = 0, sumAprob = 0;
+            rows.forEach((r, idx) => {
+                sumPres += r.PRESUPUESTO;
+                sumLlev += r.LLEVAMOS;
+                sumAprob += r.APROBADO;
+                const badgeClass = r.CUMPL_APROB >= 80 ? 'badge-media' : 'badge-baja';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="text-align: center; color: #64748b; font-weight: 700;">#${idx + 1}</td>
+                    <td style="font-weight: 700; color: #0f172a;">${r["NOMBRE ASESOR"] || '-'}</td>
+                    <td style="text-align: center;">${r.REGIONAL || '-'}</td>
+                    <td style="text-align: center; color: #475569;">${r.ZONA || '-'}</td>
+                    <td style="text-align: center;">${r.DIRECTOR || '-'}</td>
+                    <td class="num" style="text-align: center;">${formatter.format(r.PRESUPUESTO)}</td>
+                    <td class="num" style="text-align: center; color: #1e40af; font-weight: 700;">${formatter.format(r.LLEVAMOS)}</td>
+                    <td class="num" style="text-align: center; color: #047857; font-weight: 700;">${formatter.format(r.APROBADO)}</td>
+                    <td class="num" style="text-align: center; color: #dc2626; font-weight: 700;">- ${formatter.format(r.NOS_FALTO)}</td>
+                    <td class="num" style="text-align: center; background: #fee2e2; color: #991b1b; font-weight: 800;">${r.CUMPL_APROB.toFixed(1)} %</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const totFalto = sumPres - sumAprob;
+            const totCumpl = sumPres > 0 ? (sumAprob / sumPres * 100) : 0;
+            tfoot.innerHTML = `
+                <tr class="totals-row" style="background: #fef2f2; font-weight: 800; border-top: 2px solid #dc2626;">
+                    <td colspan="5" style="text-align: left; color: #991b1b;">TOTAL ${labelTipo.toUpperCase()} ${value.toUpperCase()} (${rows.length} asesores directos en incumplimiento)</td>
+                    <td class="num" style="text-align: center;">${formatter.format(sumPres)}</td>
+                    <td class="num" style="text-align: center; color: #1e40af;">${formatter.format(sumLlev)}</td>
+                    <td class="num" style="text-align: center; color: #047857;">${formatter.format(sumAprob)}</td>
+                    <td class="num" style="text-align: center; color: #dc2626;">- ${formatter.format(totFalto)}</td>
+                    <td class="num" style="text-align: center; background: #fca5a5; color: #7f1d1d; font-weight: 900;">${totCumpl.toFixed(1)} %</td>
+                </tr>
+            `;
+        }
+
+        window.closeConcDrilldownAnt = closeConcDrilldownAnt;
+        window.renderConcDrilldownTableAnt = renderConcDrilldownTableAnt;
 
         function drillDownFromCardAnt(type) {
 
@@ -199839,6 +199789,10 @@ const PRODUCTOS_DATA = {
                     tr.title = `Haz clic para ver los ${r.count} asesores de ${r.name}`;
 
                     tr.onclick = () => drillDownAsesoresRiesgoAnt('regional', r.name);
+                    if (currentConcDrilldownAnt && currentConcDrilldownAnt.type === 'regional' && currentConcDrilldownAnt.value === r.name) {
+                        tr.style.background = '#eff6ff';
+                        tr.style.borderLeft = '4px solid #2563eb';
+                    }
 
                     tr.innerHTML = `
 
@@ -199911,6 +199865,10 @@ const PRODUCTOS_DATA = {
                     tr.title = `Haz clic para ver los ${r.count} asesores de ${r.name}`;
 
                     tr.onclick = () => drillDownAsesoresRiesgoAnt('zona', r.name);
+                    if (currentConcDrilldownAnt && currentConcDrilldownAnt.type === 'zona' && currentConcDrilldownAnt.value === r.name) {
+                        tr.style.background = '#eff6ff';
+                        tr.style.borderLeft = '4px solid #2563eb';
+                    }
 
                     tr.innerHTML = `
 
@@ -199985,6 +199943,10 @@ const PRODUCTOS_DATA = {
                     tr.title = `Haz clic para ver los ${r.count} asesores de ${r.name}`;
 
                     tr.onclick = () => drillDownAsesoresRiesgoAnt('director', r.name);
+                    if (currentConcDrilldownAnt && currentConcDrilldownAnt.type === 'director' && currentConcDrilldownAnt.value === r.name) {
+                        tr.style.background = '#eff6ff';
+                        tr.style.borderLeft = '4px solid #2563eb';
+                    }
 
                     tr.innerHTML = `
 
