@@ -1500,35 +1500,35 @@
 
         }
 
-        /* Diseño compacto para tablas de Regionales (1 sola foto sin scroll) y Zonas */
+        /* Diseño equilibrado para tablas de Regionales (1 sola foto sin scroll) y Zonas */
         #cruceRegionalTable,
         #antCruceRegionalTable,
         #cruceZonaTable,
         #antCruceZonaTable {
-            font-size: 0.80rem !important;
+            font-size: 0.86rem !important;
         }
         #cruceRegionalTable th,
         #antCruceRegionalTable th,
         #cruceZonaTable th,
         #antCruceZonaTable th {
-            padding: 6px 8px !important;
-            font-size: 0.76rem !important;
-            line-height: 1.2 !important;
+            padding: 8px 10px !important;
+            font-size: 0.82rem !important;
+            line-height: 1.25 !important;
         }
         #cruceRegionalTable td,
         #antCruceRegionalTable td,
         #cruceZonaTable td,
         #antCruceZonaTable td {
-            padding: 4px 8px !important;
-            font-size: 0.80rem !important;
-            line-height: 1.25 !important;
+            padding: 7px 10px !important;
+            font-size: 0.86rem !important;
+            line-height: 1.35 !important;
         }
         #cruceRegionalTable tfoot td,
         #antCruceRegionalTable tfoot td,
         #cruceZonaTable tfoot td,
         #antCruceZonaTable tfoot td {
-            padding: 6px 8px !important;
-            font-size: 0.82rem !important;
+            padding: 8px 10px !important;
+            font-size: 0.88rem !important;
         }
         #cruceRegionalTable .badge-cumpl,
         #antCruceRegionalTable .badge-cumpl,
@@ -1536,8 +1536,8 @@
         #cruceZonaTable .badge-cumpl,
         #antCruceZonaTable .badge-cumpl,
         #antCruceZonaTable .badge {
-            padding: 2px 7px !important;
-            font-size: 0.73rem !important;
+            padding: 3px 9px !important;
+            font-size: 0.80rem !important;
         }
         .cruce-val-trigger {
             display: inline-flex;
@@ -4863,7 +4863,7 @@
 
 
 
-                <div class="table-wrapper" style="max-height: 555px;">
+                <div class="table-wrapper" style="max-height: 645px;">
 
 
 
@@ -7431,7 +7431,7 @@
 
                 </div>
 
-                <div class="table-wrapper" style="max-height: 555px;">
+                <div class="table-wrapper" style="max-height: 645px;">
 
                     <table id="antCruceZonaTable" style="font-size: 0.86rem;">
 
@@ -210164,7 +210164,7 @@ function buildCompactCruceVal(valor, dirNom, disNom, colorHex, isBoldTotal, peri
     const counts = getAsesorCountsForScope(period, scopeType, scopeKey);
     const dirLabel = counts.dirCnt > 0 ? ` · ${counts.dirCnt} ases.` : '';
     const disLabel = counts.disCnt > 0 ? ` · ${counts.disCnt} ases.` : '';
-    const fSize = isBoldTotal ? '0.84rem' : '0.81rem';
+    const fSize = isBoldTotal ? '0.91rem' : '0.88rem';
     const fWeight = isBoldTotal ? '900' : '800';
     return `
         <div class="cruce-val-trigger" style="font-size: ${fSize}; font-weight: ${fWeight}; color: ${colorHex};" onclick="event.stopPropagation(); toggleCruceSplit(this);" title="Toca para desplegar Directos vs Distribuidores (y cantidad de asesores)">
