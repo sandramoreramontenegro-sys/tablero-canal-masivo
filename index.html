@@ -1627,27 +1627,27 @@
 
 
         .cruce-view-btn {
-            padding: 10px 18px;
-            border-radius: 10px;
-            border: 1.5px solid #94a3b8;
-            background: #f8fafc;
-            color: #1e293b;
-            font-size: 0.90rem;
+            padding: 11px 22px;
+            border-radius: 999px;
+            border: 2px solid #64748b;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 0.94rem;
             font-weight: 800;
             cursor: pointer;
             transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.07);
+            box-shadow: 0 3px 7px rgba(15, 23, 42, 0.09);
         }
 
         .cruce-view-btn:hover {
-            background: #eef2ff;
-            border-color: #2563eb;
-            color: #1e3a8a;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.14);
+            background: #e0f2fe;
+            border-color: #0284c7;
+            color: #0369a1;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(2, 132, 199, 0.20);
         }
 
         #btn-cz-criterio-cantidad.active {
@@ -1741,10 +1741,34 @@
         }
 
         .cruce-view-btn.active {
-            background: linear-gradient(135deg, #1B365D, #1e40af);
-            color: #ffffff;
-            border-color: #1B365D;
-            box-shadow: 0 4px 10px rgba(27, 54, 93, 0.30);
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+            color: #ffffff !important;
+            border-color: #0369a1 !important;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.38) !important;
+            transform: translateY(-1px);
+        }
+
+        .cruce-view-bar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            width: 100%;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e0f2fe 100%);
+            border: 1.5px solid #bae6fd;
+            border-radius: 12px;
+            padding: 10px 16px;
+        }
+        .cruce-view-bar-label {
+            font-size: 0.78rem;
+            font-weight: 900;
+            color: #0369a1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
         /* Botones de Modo: Comparativa de Cumplimiento vs Efectividad de Confirmación */
@@ -1752,100 +1776,51 @@
 
 
         .cruce-mode-pill {
-
-
-
-            padding: 6px 12px;
-
-
-
-            border-radius: 6px;
-
-
-
-            border: 1px solid #cbd5e1;
-
-
-
+            padding: 13px 21px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
             background: #f8fafc;
-
-
-
-            color: #475569;
-
-
-
-            font-size: 0.78rem;
-
-
-
+            color: #1e293b;
+            font-size: 0.93rem;
             font-weight: 800;
-
-
-
             cursor: pointer;
-
-
-
             transition: all 0.2s ease;
-
-
-
             display: inline-flex;
-
-
-
             align-items: center;
-
-
-
-            gap: 7px;
-
-
-
+            gap: 8px;
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.07);
         }
-
-
 
         .cruce-mode-pill:hover {
-
-
-
             background: #e2e8f0;
-
-
-
-            border-color: #94a3b8;
-
-
-
+            border-color: #64748b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(15, 23, 42, 0.13);
         }
 
-
+        .cruce-mode-pill.efectividad:not(.active) {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+            color: #065f46;
+        }
+        .cruce-mode-pill.proyeccion:not(.active) {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: #1e3a8a;
+        }
+        .cruce-mode-pill.aprob-realizado:not(.active) {
+            background: #f0fdf4;
+            border-color: #86efac;
+            color: #166534;
+        }
 
         .cruce-mode-pill.active {
-
-
-
-            background: #1B365D;
-
-
-
+            background: linear-gradient(135deg, #1B365D, #1e3a8a);
             color: #ffffff;
-
-
-
             border-color: #1B365D;
-
-
-
-            box-shadow: 0 2px 6px rgba(27, 54, 93, 0.25);
-
-
-
+            box-shadow: 0 4px 12px rgba(27, 54, 93, 0.34);
+            transform: translateY(-1px);
         }
-
-
 
         .cruce-mode-pill.efectividad.active {
 
@@ -4640,7 +4615,8 @@
 
 
 
-            <div id="cruce-view-selectors-container" style="display: flex; gap: 8px; align-items: center;">
+            <div id="cruce-view-selectors-container" class="cruce-view-bar">
+                <span class="cruce-view-bar-label">👁️ VER POR:</span>
 
 
 
@@ -7070,8 +7046,8 @@
 
             </div>
 
-            <div style="display: flex; gap: 8px; align-items: center;">
-
+            <div id="ant-cruce-view-selectors-container" class="cruce-view-bar">
+                <span class="cruce-view-bar-label">👁️ VER POR:</span>
                 <button type="button" id="btn-ant-view-both" class="cruce-view-btn active" onclick="switchCruceViewAnt('both')">
 
                     🏢📍 Ambas (Lado a Lado)
@@ -196101,6 +196077,8 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
             const btnBp = document.getElementById('btn-ant-mode-bajaprod');
             const btnRitmoAnt = document.getElementById('btn-ant-mode-ritmo');
             const ritmoContAnt = document.getElementById('ritmo-diario-ant-container');
+            const antViewSel = document.getElementById('ant-cruce-view-selectors-container');
+            if (antViewSel) antViewSel.style.display = (mode === 'ritmo' || mode === 'bajaprod') ? 'none' : 'flex';
 
             if (btnGen) btnGen.classList.toggle('active', mode === 'general');
             if (btnEf) btnEf.classList.toggle('active', mode === 'efectividad');
