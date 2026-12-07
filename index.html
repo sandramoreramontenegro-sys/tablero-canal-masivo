@@ -1500,6 +1500,72 @@
 
         }
 
+        /* Diseño compacto para tablas de Regionales (1 sola foto sin scroll) y Zonas */
+        #cruceRegionalTable,
+        #antCruceRegionalTable,
+        #cruceZonaTable,
+        #antCruceZonaTable {
+            font-size: 0.80rem !important;
+        }
+        #cruceRegionalTable th,
+        #antCruceRegionalTable th,
+        #cruceZonaTable th,
+        #antCruceZonaTable th {
+            padding: 6px 8px !important;
+            font-size: 0.76rem !important;
+            line-height: 1.2 !important;
+        }
+        #cruceRegionalTable td,
+        #antCruceRegionalTable td,
+        #cruceZonaTable td,
+        #antCruceZonaTable td {
+            padding: 4px 8px !important;
+            font-size: 0.80rem !important;
+            line-height: 1.25 !important;
+        }
+        #cruceRegionalTable tfoot td,
+        #antCruceRegionalTable tfoot td,
+        #cruceZonaTable tfoot td,
+        #antCruceZonaTable tfoot td {
+            padding: 6px 8px !important;
+            font-size: 0.82rem !important;
+        }
+        #cruceRegionalTable .badge-cumpl,
+        #antCruceRegionalTable .badge-cumpl,
+        #antCruceRegionalTable .badge,
+        #cruceZonaTable .badge-cumpl,
+        #antCruceZonaTable .badge-cumpl,
+        #antCruceZonaTable .badge {
+            padding: 2px 7px !important;
+            font-size: 0.73rem !important;
+        }
+        .cruce-val-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            border-bottom: 1px dashed rgba(30, 58, 138, 0.35);
+            transition: opacity 0.15s ease, border-color 0.15s ease;
+        }
+        .cruce-val-trigger:hover {
+            opacity: 0.82;
+            border-bottom-color: #2563eb;
+        }
+        .cruce-split-detail {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            margin-top: 4px;
+            padding: 4px 6px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        .cruce-split-detail.open {
+            display: inline-flex;
+        }
+
 
 
         /* Grid de tablas cruzadas (Regional y Zonas lado a lado) */
@@ -4689,7 +4755,7 @@
 
 
 
-                <div class="table-wrapper" style="max-height: 420px;">
+                <div class="table-wrapper" style="max-height: none; overflow-y: visible;">
 
 
 
@@ -4797,7 +4863,7 @@
 
 
 
-                <div class="table-wrapper" style="max-height: 420px;">
+                <div class="table-wrapper" style="max-height: 555px;">
 
 
 
@@ -7321,7 +7387,7 @@
 
                 </div>
 
-                <div class="table-wrapper" style="max-height: 420px;">
+                <div class="table-wrapper" style="max-height: none; overflow-y: visible;">
 
                     <table id="antCruceRegionalTable" style="font-size: 0.86rem;">
 
@@ -7365,7 +7431,7 @@
 
                 </div>
 
-                <div class="table-wrapper" style="max-height: 420px;">
+                <div class="table-wrapper" style="max-height: 555px;">
 
                     <table id="antCruceZonaTable" style="font-size: 0.86rem;">
 
@@ -11492,8 +11558,8 @@
 
 
     <script id="embedded-data">
-const ULTIMA_ACTUALIZACION = '2026-12-07 11:31:28';
-const TIMESTAMP_ACTUALIZACION = 1796661088;
+const ULTIMA_ACTUALIZACION = '2026-12-07 11:33:02';
+const TIMESTAMP_ACTUALIZACION = 1796661182;
 const SERVER_DATA = [
   {
     "ASESOR PLANILLA": "RUTH JAQUELINE MUÑOZ DAZA",
@@ -191042,27 +191108,7 @@ const PRODUCTOS_DATA = {
 
                     const splitHtml = (r.VALOR_NOMINAL > 0) ? `
 
-                        <div style="font-size: 0.92rem; font-weight: 800; color: #1e3a8a;">${formatter.format(r.VALOR_NOMINAL)}</div>
-
-                        <div style="margin-top: 3px; display: inline-flex; flex-direction: column; align-items: center; gap: 2px;" title="Directos: ${formatter.format(r.DIR_NOMINAL)} (${pDir.toFixed(1)}%) | Distribuidores: ${formatter.format(r.DIS_NOMINAL)} (${pDis.toFixed(1)}%)">
-
-                            <div style="display: flex; gap: 5px; font-size: 0.68rem; font-weight: 800; white-space: nowrap;">
-
-                                <span style="color: #4338ca; background: #e0e7ff; padding: 1px 5px; border-radius: 4px;">🏢 Dir: ${pDir.toFixed(1)}%</span>
-
-                                <span style="color: #b45309; background: #fef3c7; padding: 1px 5px; border-radius: 4px;">🤝 Dis: ${pDis.toFixed(1)}%</span>
-
-                            </div>
-
-                            <div style="width: 105px; height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex;">
-
-                                <div style="width: ${pDir.toFixed(1)}%; background: #6366f1;"></div>
-
-                                <div style="width: ${pDis.toFixed(1)}%; background: #f59e0b;"></div>
-
-                            </div>
-
-                        </div>
+                        ${buildCompactCruceVal(r.VALOR_NOMINAL, r.DIR_NOMINAL, r.DIS_NOMINAL, '#1e3a8a', false, 'ACT', 'REG', r.REGIONAL)}
 
                     ` : `<span style="color: #64748b; font-weight: 700;">$ 0</span>`;
 
@@ -191304,27 +191350,7 @@ const PRODUCTOS_DATA = {
 
                         <td class="num" style="text-align: center;">
 
-                            <div style="font-size: 0.95rem; font-weight: 900; color: #1e3a8a;">${formatter.format(sumNom)}</div>
-
-                            <div style="margin-top: 3px; display: inline-flex; flex-direction: column; align-items: center; gap: 2px;" title="Total Directos: ${formatter.format(sumDir)} (${pDirTot.toFixed(1)}%) | Total Distribuidores: ${formatter.format(sumDis)} (${pDisTot.toFixed(1)}%)">
-
-                                <div style="display: flex; gap: 5px; font-size: 0.68rem; font-weight: 800; white-space: nowrap;">
-
-                                    <span style="color: #4338ca; background: #e0e7ff; padding: 1px 5px; border-radius: 4px;">🏢 Dir: ${pDirTot.toFixed(1)}%</span>
-
-                                    <span style="color: #b45309; background: #fef3c7; padding: 1px 5px; border-radius: 4px;">🤝 Dis: ${pDisTot.toFixed(1)}%</span>
-
-                                </div>
-
-                                <div style="width: 110px; height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex;">
-
-                                    <div style="width: ${pDirTot.toFixed(1)}%; background: #6366f1;"></div>
-
-                                    <div style="width: ${pDisTot.toFixed(1)}%; background: #f59e0b;"></div>
-
-                                </div>
-
-                            </div>
+                            ${buildCompactCruceVal(sumNom, sumDir, sumDis, '#1e3a8a', true, 'ACT', 'ALL', '')}
 
                         </td>
 
@@ -192730,27 +192756,7 @@ const PRODUCTOS_DATA = {
 
                         <td class="num" style="text-align: center;">
 
-                            <div style="font-size: 0.95rem; font-weight: 900; color: #1e3a8a;">${formatter.format(sumNom)}</div>
-
-                            <div style="margin-top: 3px; display: inline-flex; flex-direction: column; align-items: center; gap: 2px;" title="Total Directos: ${formatter.format(sumDir)} (${pDirTot.toFixed(1)}%) | Total Distribuidores: ${formatter.format(sumDis)} (${pDisTot.toFixed(1)}%)">
-
-                                <div style="display: flex; gap: 5px; font-size: 0.68rem; font-weight: 800; white-space: nowrap;">
-
-                                    <span style="color: #4338ca; background: #e0e7ff; padding: 1px 5px; border-radius: 4px;">🏢 Dir: ${pDirTot.toFixed(1)}%</span>
-
-                                    <span style="color: #b45309; background: #fef3c7; padding: 1px 5px; border-radius: 4px;">🤝 Dis: ${pDisTot.toFixed(1)}%</span>
-
-                                </div>
-
-                                <div style="width: 110px; height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex;">
-
-                                    <div style="width: ${pDirTot.toFixed(1)}%; background: #6366f1;"></div>
-
-                                    <div style="width: ${pDisTot.toFixed(1)}%; background: #f59e0b;"></div>
-
-                                </div>
-
-                            </div>
+                            ${buildCompactCruceVal(sumNom, sumDir, sumDis, '#1e3a8a', true, 'ACT', 'ALL', '')}
 
                         </td>
 
@@ -195722,27 +195728,7 @@ const PRODUCTOS_DATA = {
 
                         const splitHtml = (r.VALOR_NOMINAL > 0) ? `
 
-                            <div style="font-size: 0.92rem; font-weight: 800; color: #1e40af;">${formatter.format(r.VALOR_NOMINAL)}</div>
-
-                            <div style="margin-top: 3px; display: inline-flex; flex-direction: column; align-items: center; gap: 2px;" title="Directos: ${formatter.format(r.DIR_NOMINAL)} (${pDir.toFixed(1)}%) | Distribuidores: ${formatter.format(r.DIS_NOMINAL)} (${pDis.toFixed(1)}%)">
-
-                                <div style="display: flex; gap: 5px; font-size: 0.68rem; font-weight: 800; white-space: nowrap;">
-
-                                    <span style="color: #4338ca; background: #e0e7ff; padding: 1px 5px; border-radius: 4px;">🏢 Dir: ${pDir.toFixed(1)}%</span>
-
-                                    <span style="color: #b45309; background: #fef3c7; padding: 1px 5px; border-radius: 4px;">🤝 Dis: ${pDis.toFixed(1)}%</span>
-
-                                </div>
-
-                                <div style="width: 105px; height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex;">
-
-                                    <div style="width: ${pDir.toFixed(1)}%; background: #6366f1;"></div>
-
-                                    <div style="width: ${pDis.toFixed(1)}%; background: #f59e0b;"></div>
-
-                                </div>
-
-                            </div>
+                            ${buildCompactCruceVal(r.VALOR_NOMINAL, r.DIR_NOMINAL, r.DIS_NOMINAL, '#1e40af', false, 'ANT', 'REG', r.REGIONAL)}
 
                         ` : `<span style="color: #64748b; font-weight: 700;">$ 0</span>`;
 
@@ -195870,27 +195856,7 @@ const PRODUCTOS_DATA = {
 
                         <td class="num">
 
-                            <div style="font-size: 0.95rem; font-weight: 900; color: #1e40af;">${formatter.format(totNom)}</div>
-
-                            <div style="margin-top: 3px; display: inline-flex; flex-direction: column; align-items: center; gap: 2px;" title="Total Directos: ${formatter.format(totDir)} (${pDirTot.toFixed(1)}%) | Total Distribuidores: ${formatter.format(totDis)} (${pDisTot.toFixed(1)}%)">
-
-                                <div style="display: flex; gap: 5px; font-size: 0.68rem; font-weight: 800; white-space: nowrap;">
-
-                                    <span style="color: #4338ca; background: #e0e7ff; padding: 1px 5px; border-radius: 4px;">🏢 Dir: ${pDirTot.toFixed(1)}%</span>
-
-                                    <span style="color: #b45309; background: #fef3c7; padding: 1px 5px; border-radius: 4px;">🤝 Dis: ${pDisTot.toFixed(1)}%</span>
-
-                                </div>
-
-                                <div style="width: 110px; height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex;">
-
-                                    <div style="width: ${pDirTot.toFixed(1)}%; background: #6366f1;"></div>
-
-                                    <div style="width: ${pDisTot.toFixed(1)}%; background: #f59e0b;"></div>
-
-                                </div>
-
-                            </div>
+                            ${buildCompactCruceVal(totNom, totDir, totDis, '#1e40af', true, 'ANT', 'ALL', '')}
 
                         </td>
 
@@ -196364,27 +196330,7 @@ const PRODUCTOS_DATA = {
 
                         const splitHtml = (r.VALOR_NOMINAL > 0) ? `
 
-                            <div style="font-size: 0.92rem; font-weight: 800; color: #6d28d9;">${formatter.format(r.VALOR_NOMINAL)}</div>
-
-                            <div style="margin-top: 3px; display: inline-flex; flex-direction: column; align-items: center; gap: 2px;" title="Directos: ${formatter.format(r.DIR_NOMINAL)} (${pDir.toFixed(1)}%) | Distribuidores: ${formatter.format(r.DIS_NOMINAL)} (${pDis.toFixed(1)}%)">
-
-                                <div style="display: flex; gap: 5px; font-size: 0.68rem; font-weight: 800; white-space: nowrap;">
-
-                                    <span style="color: #4338ca; background: #e0e7ff; padding: 1px 5px; border-radius: 4px;">🏢 Dir: ${pDir.toFixed(1)}%</span>
-
-                                    <span style="color: #b45309; background: #fef3c7; padding: 1px 5px; border-radius: 4px;">🤝 Dis: ${pDis.toFixed(1)}%</span>
-
-                                </div>
-
-                                <div style="width: 105px; height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex;">
-
-                                    <div style="width: ${pDir.toFixed(1)}%; background: #6366f1;"></div>
-
-                                    <div style="width: ${pDis.toFixed(1)}%; background: #f59e0b;"></div>
-
-                                </div>
-
-                            </div>
+                            ${buildCompactCruceVal(r.VALOR_NOMINAL, r.DIR_NOMINAL, r.DIS_NOMINAL, '#6d28d9', false, 'ANT', 'ZONA', r.ZONA)}
 
                         ` : `<span style="color: #64748b; font-weight: 700;">$ 0</span>`;
 
@@ -196510,27 +196456,7 @@ const PRODUCTOS_DATA = {
 
                         <td class="num">
 
-                            <div style="font-size: 0.95rem; font-weight: 900; color: #6d28d9;">${formatter.format(totNom)}</div>
-
-                            <div style="margin-top: 3px; display: inline-flex; flex-direction: column; align-items: center; gap: 2px;" title="Total Directos: ${formatter.format(totDir)} (${pDirTot.toFixed(1)}%) | Total Distribuidores: ${formatter.format(totDis)} (${pDisTot.toFixed(1)}%)">
-
-                                <div style="display: flex; gap: 5px; font-size: 0.68rem; font-weight: 800; white-space: nowrap;">
-
-                                    <span style="color: #4338ca; background: #e0e7ff; padding: 1px 5px; border-radius: 4px;">🏢 Dir: ${pDirTot.toFixed(1)}%</span>
-
-                                    <span style="color: #b45309; background: #fef3c7; padding: 1px 5px; border-radius: 4px;">🤝 Dis: ${pDisTot.toFixed(1)}%</span>
-
-                                </div>
-
-                                <div style="width: 110px; height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex;">
-
-                                    <div style="width: ${pDirTot.toFixed(1)}%; background: #6366f1;"></div>
-
-                                    <div style="width: ${pDisTot.toFixed(1)}%; background: #f59e0b;"></div>
-
-                                </div>
-
-                            </div>
+                            ${buildCompactCruceVal(totNom, totDir, totDis, '#6d28d9', true, 'ANT', 'ALL', '')}
 
                         </td>
 
@@ -210167,7 +210093,65 @@ window.switchCruceView = switchCruceView;
 window.switchCruceViewAnt = switchCruceViewAnt;
 
 
-        window.exportarProductosCSV = exportarProductosCSV;
+        // =========================================================================
+// 📊 DESGLOSE DESPLEGABLE ON-CLICK (DIRECTOS VS DISTRIBUIDORES EN REGIONALES/ZONAS)
+// =========================================================================
+function getAsesorCountsForScope(period, scopeType, scopeKey) {
+    const src = (period === 'ANT')
+        ? (typeof PRESUPUESTO_DATA_ANT !== 'undefined' ? PRESUPUESTO_DATA_ANT : [])
+        : (typeof PRESUPUESTO_DATA !== 'undefined' ? PRESUPUESTO_DATA : []);
+    let dirCnt = 0, disCnt = 0;
+    const norm = s => (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
+    const target = scopeKey ? norm(scopeKey) : '';
+    for (let i = 0; i < src.length; i++) {
+        const a = src[i];
+        if (target) {
+            const val = scopeType === 'ZONA' ? norm(a.ZONA) : norm(a.REGIONAL);
+            if (val !== target) continue;
+        }
+        const tipo = (a['TIPO DE ASESOR'] || '').toUpperCase();
+        if (tipo.includes('DIRECT')) dirCnt++;
+        else disCnt++;
+    }
+    return { dirCnt, disCnt };
+}
+
+function buildCompactCruceVal(valor, dirNom, disNom, colorHex, isBoldTotal, period, scopeType, scopeKey) {
+    const pDir = valor > 0 ? ((dirNom || 0) / valor * 100) : 0;
+    const pDis = valor > 0 ? ((disNom || 0) / valor * 100) : 0;
+    const counts = getAsesorCountsForScope(period, scopeType, scopeKey);
+    const dirLabel = counts.dirCnt > 0 ? ` · ${counts.dirCnt} ases.` : '';
+    const disLabel = counts.disCnt > 0 ? ` · ${counts.disCnt} ases.` : '';
+    const fSize = isBoldTotal ? '0.84rem' : '0.81rem';
+    const fWeight = isBoldTotal ? '900' : '800';
+    return `
+        <div class="cruce-val-trigger" style="font-size: ${fSize}; font-weight: ${fWeight}; color: ${colorHex};" onclick="event.stopPropagation(); toggleCruceSplit(this);" title="Toca para desplegar Directos vs Distribuidores (y cantidad de asesores)">
+            ${formatter.format(valor)}
+        </div>
+        <div class="cruce-split-detail" onclick="event.stopPropagation();">
+            <div style="display: flex; gap: 4px; font-size: 0.66rem; font-weight: 800; white-space: nowrap; flex-wrap: wrap; justify-content: center;">
+                <span style="color: #4338ca; background: #e0e7ff; padding: 1px 5px; border-radius: 4px;">🏢 Dir: ${pDir.toFixed(1)}% (${formatter.format(dirNom || 0)}${dirLabel})</span>
+                <span style="color: #b45309; background: #fef3c7; padding: 1px 5px; border-radius: 4px;">🤝 Dis: ${pDis.toFixed(1)}% (${formatter.format(disNom || 0)}${disLabel})</span>
+            </div>
+            <div style="width: 100%; min-width: 110px; height: 4px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex;">
+                <div style="width: ${pDir.toFixed(1)}%; background: #6366f1;"></div>
+                <div style="width: ${pDis.toFixed(1)}%; background: #f59e0b;"></div>
+            </div>
+        </div>
+    `;
+}
+
+function toggleCruceSplit(triggerEl) {
+    const detail = triggerEl ? triggerEl.nextElementSibling : null;
+    if (detail && detail.classList.contains('cruce-split-detail')) {
+        detail.classList.toggle('open');
+    }
+}
+
+window.toggleCruceSplit = toggleCruceSplit;
+window.buildCompactCruceVal = buildCompactCruceVal;
+
+window.exportarProductosCSV = exportarProductosCSV;
 
 
 
