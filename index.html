@@ -5925,7 +5925,17 @@
 
 
 
-            <div style="background: #ffffff; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+            <div id="bp-table-asesores-container" style="background: #ffffff; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+
+                <div id="bp-drilldown-banner" style="display: none; align-items: center; justify-content: space-between; gap: 10px; background: #eff6ff; border: 1px solid #93c5fd; border-left: 5px solid #2563eb; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: #1e3a8a;">
+                        <span>🎯</span>
+                        <span id="bp-drilldown-text">Filtrando asesores</span>
+                    </div>
+                    <button type="button" onclick="clearBajaProdDrilldown('ACT')" style="padding: 5px 12px; border-radius: 6px; border: 1px solid #2563eb; background: #ffffff; color: #1d4ed8; font-size: 0.78rem; font-weight: 800; cursor: pointer;">
+                        ✖ Quitar filtro (Ver todos)
+                    </button>
+                </div>
 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
 
@@ -7287,7 +7297,17 @@
 
 
 
-            <div style="background: #ffffff; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+            <div id="ant-bp-table-asesores-container" style="background: #ffffff; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+
+                <div id="ant-bp-drilldown-banner" style="display: none; align-items: center; justify-content: space-between; gap: 10px; background: #eff6ff; border: 1px solid #93c5fd; border-left: 5px solid #2563eb; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: #1e3a8a;">
+                        <span>🎯</span>
+                        <span id="ant-bp-drilldown-text">Filtrando asesores</span>
+                    </div>
+                    <button type="button" onclick="clearBajaProdDrilldown('ANT')" style="padding: 5px 12px; border-radius: 6px; border: 1px solid #2563eb; background: #ffffff; color: #1d4ed8; font-size: 0.78rem; font-weight: 800; cursor: pointer;">
+                        ✖ Quitar filtro (Ver todos)
+                    </button>
+                </div>
 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
 
@@ -186082,6 +186102,9 @@ const PRODUCTOS_DATA = {
 
 
 
+        var currentBpDrilldownAct = { type: null, value: null };
+        var currentBpDrilldownAnt = { type: null, value: null };
+
         function renderBajaProductividadDashboard() {
 
             const data = (typeof rawPresupuesto !== 'undefined' && rawPresupuesto.length > 0)
@@ -186316,9 +186339,25 @@ const PRODUCTOS_DATA = {
 
                     const tr = document.createElement('tr');
 
+                    tr.style.cursor = 'pointer';
+
+                    tr.title = `Haz clic para ver los asesores con < 3 ventas de ${r.name}`;
+
+                    tr.onclick = () => drillDownBajaProd('ACT', 'regional', r.name);
+
+                    const isSel = (currentBpDrilldownAct.type === 'regional' && currentBpDrilldownAct.value === r.name);
+
+                    if (isSel) {
+
+                        tr.style.background = '#eff6ff';
+
+                        tr.style.borderLeft = '4px solid #2563eb';
+
+                    }
+
                     tr.innerHTML = `
 
-                        <td><strong>${r.name}</strong></td>
+                        <td><strong style="color: #1e3a8a;">${r.name}</strong></td>
 
                         <td style="text-align: center;">${r.total}</td>
 
@@ -186346,9 +186385,25 @@ const PRODUCTOS_DATA = {
 
                     const tr = document.createElement('tr');
 
+                    tr.style.cursor = 'pointer';
+
+                    tr.title = `Haz clic para ver los asesores con < 3 ventas de ${z.name}`;
+
+                    tr.onclick = () => drillDownBajaProd('ACT', 'zona', z.name);
+
+                    const isSel = (currentBpDrilldownAct.type === 'zona' && currentBpDrilldownAct.value === z.name);
+
+                    if (isSel) {
+
+                        tr.style.background = '#eff6ff';
+
+                        tr.style.borderLeft = '4px solid #2563eb';
+
+                    }
+
                     tr.innerHTML = `
 
-                        <td><strong>${z.name}</strong></td>
+                        <td><strong style="color: #1e3a8a;">${z.name}</strong></td>
 
                         <td style="text-align: center; color: #64748b;">${z.regional}</td>
 
@@ -186378,9 +186433,25 @@ const PRODUCTOS_DATA = {
 
                     const tr = document.createElement('tr');
 
+                    tr.style.cursor = 'pointer';
+
+                    tr.title = `Haz clic para ver los asesores con < 3 ventas de ${d.name}`;
+
+                    tr.onclick = () => drillDownBajaProd('ACT', 'director', d.name);
+
+                    const isSel = (currentBpDrilldownAct.type === 'director' && currentBpDrilldownAct.value === d.name);
+
+                    if (isSel) {
+
+                        tr.style.background = '#eff6ff';
+
+                        tr.style.borderLeft = '4px solid #2563eb';
+
+                    }
+
                     tr.innerHTML = `
 
-                        <td><strong>${d.name}</strong></td>
+                        <td><strong style="color: #1e3a8a;">${d.name}</strong></td>
 
                         <td style="text-align: center;">${d.total}</td>
 
@@ -186448,6 +186519,12 @@ const PRODUCTOS_DATA = {
 
                 if (selDir && (a.DIRECTOR || '').trim().toUpperCase() !== selDir) return false;
 
+                if (currentBpDrilldownAct.type === 'regional' && (a.REGIONAL || '').trim().toUpperCase() !== currentBpDrilldownAct.value.toUpperCase()) return false;
+
+                if (currentBpDrilldownAct.type === 'zona' && (a.ZONA || '').trim().toUpperCase() !== currentBpDrilldownAct.value.toUpperCase()) return false;
+
+                if (currentBpDrilldownAct.type === 'director' && (a.DIRECTOR || '').trim().toUpperCase() !== currentBpDrilldownAct.value.toUpperCase()) return false;
+
                 if (searchTxt) {
 
                     const mNom = (a['NOMBRE ASESOR'] || '').toLowerCase().includes(searchTxt);
@@ -186490,7 +186567,10 @@ const PRODUCTOS_DATA = {
 
             const sub = document.getElementById('bp-table-sub');
 
-            if (sub) sub.innerText = `Mostrando ${rows.length} asesores con menos de 3 ventas`;
+            if (sub) {
+                const dLabel = currentBpDrilldownAct.type ? ` en ${currentBpDrilldownAct.type === 'regional' ? 'Regional' : (currentBpDrilldownAct.type === 'zona' ? 'Zona' : 'Director')}: ${currentBpDrilldownAct.value}` : '';
+                sub.innerText = `Mostrando ${rows.length} asesores con menos de 3 ventas${dLabel}`;
+            }
 
 
 
@@ -186838,9 +186918,25 @@ const PRODUCTOS_DATA = {
 
                     const tr = document.createElement('tr');
 
+                    tr.style.cursor = 'pointer';
+
+                    tr.title = `Haz clic para ver los asesores con < 3 ventas de ${r.name}`;
+
+                    tr.onclick = () => drillDownBajaProd('ANT', 'regional', r.name);
+
+                    const isSel = (currentBpDrilldownAnt.type === 'regional' && currentBpDrilldownAnt.value === r.name);
+
+                    if (isSel) {
+
+                        tr.style.background = '#eff6ff';
+
+                        tr.style.borderLeft = '4px solid #2563eb';
+
+                    }
+
                     tr.innerHTML = `
 
-                        <td><strong>${r.name}</strong></td>
+                        <td><strong style="color: #1e3a8a;">${r.name}</strong></td>
 
                         <td style="text-align: center;">${r.total}</td>
 
@@ -186868,9 +186964,25 @@ const PRODUCTOS_DATA = {
 
                     const tr = document.createElement('tr');
 
+                    tr.style.cursor = 'pointer';
+
+                    tr.title = `Haz clic para ver los asesores con < 3 ventas de ${z.name}`;
+
+                    tr.onclick = () => drillDownBajaProd('ANT', 'zona', z.name);
+
+                    const isSel = (currentBpDrilldownAnt.type === 'zona' && currentBpDrilldownAnt.value === z.name);
+
+                    if (isSel) {
+
+                        tr.style.background = '#eff6ff';
+
+                        tr.style.borderLeft = '4px solid #2563eb';
+
+                    }
+
                     tr.innerHTML = `
 
-                        <td><strong>${z.name}</strong></td>
+                        <td><strong style="color: #1e3a8a;">${z.name}</strong></td>
 
                         <td style="text-align: center; color: #64748b;">${z.regional}</td>
 
@@ -186900,9 +187012,25 @@ const PRODUCTOS_DATA = {
 
                     const tr = document.createElement('tr');
 
+                    tr.style.cursor = 'pointer';
+
+                    tr.title = `Haz clic para ver los asesores con < 3 ventas de ${d.name}`;
+
+                    tr.onclick = () => drillDownBajaProd('ANT', 'director', d.name);
+
+                    const isSel = (currentBpDrilldownAnt.type === 'director' && currentBpDrilldownAnt.value === d.name);
+
+                    if (isSel) {
+
+                        tr.style.background = '#eff6ff';
+
+                        tr.style.borderLeft = '4px solid #2563eb';
+
+                    }
+
                     tr.innerHTML = `
 
-                        <td><strong>${d.name}</strong></td>
+                        <td><strong style="color: #1e3a8a;">${d.name}</strong></td>
 
                         <td style="text-align: center;">${d.total}</td>
 
@@ -186970,6 +187098,12 @@ const PRODUCTOS_DATA = {
 
                 if (selDir && (a.DIRECTOR || '').trim().toUpperCase() !== selDir) return false;
 
+                if (currentBpDrilldownAnt.type === 'regional' && (a.REGIONAL || '').trim().toUpperCase() !== currentBpDrilldownAnt.value.toUpperCase()) return false;
+
+                if (currentBpDrilldownAnt.type === 'zona' && (a.ZONA || '').trim().toUpperCase() !== currentBpDrilldownAnt.value.toUpperCase()) return false;
+
+                if (currentBpDrilldownAnt.type === 'director' && (a.DIRECTOR || '').trim().toUpperCase() !== currentBpDrilldownAnt.value.toUpperCase()) return false;
+
                 if (searchTxt) {
 
                     const mNom = (a['NOMBRE ASESOR'] || '').toLowerCase().includes(searchTxt);
@@ -187012,7 +187146,10 @@ const PRODUCTOS_DATA = {
 
             const sub = document.getElementById('ant-bp-table-sub');
 
-            if (sub) sub.innerText = `Mostrando ${rows.length} asesores con menos de 3 ventas`;
+            if (sub) {
+                const dLabel = currentBpDrilldownAnt.type ? ` en ${currentBpDrilldownAnt.type === 'regional' ? 'Regional' : (currentBpDrilldownAnt.type === 'zona' ? 'Zona' : 'Director')}: ${currentBpDrilldownAnt.value}` : '';
+                sub.innerText = `Mostrando ${rows.length} asesores con menos de 3 ventas${dLabel} (Mes Anterior)`;
+            }
 
 
 
@@ -210348,6 +210485,72 @@ function toggleCruceSplit(triggerEl) {
 
 window.toggleCruceSplit = toggleCruceSplit;
 window.buildCompactCruceVal = buildCompactCruceVal;
+
+// =========================================================================
+// 🎯 DRILLDOWN INTERACTIVO PARA ASESORES CON < 3 VENTAS (ACTUAL Y ANTERIOR)
+// =========================================================================
+if (!currentBpDrilldownAct) currentBpDrilldownAct = { type: null, value: null };
+if (!currentBpDrilldownAnt) currentBpDrilldownAnt = { type: null, value: null };
+
+function drillDownBajaProd(period, type, value) {
+    const isAnt = (period === 'ANT');
+    const state = isAnt ? currentBpDrilldownAnt : currentBpDrilldownAct;
+
+    // Si vuelve a tocar la misma fila seleccionada, limpia el filtro
+    if (state.type === type && state.value === value) {
+        clearBajaProdDrilldown(period);
+        return;
+    }
+
+    if (isAnt) {
+        currentBpDrilldownAnt = { type, value };
+    } else {
+        currentBpDrilldownAct = { type, value };
+    }
+
+    const bannerId = isAnt ? 'ant-bp-drilldown-banner' : 'bp-drilldown-banner';
+    const textId = isAnt ? 'ant-bp-drilldown-text' : 'bp-drilldown-text';
+    const tableContId = isAnt ? 'ant-bp-table-asesores-container' : 'bp-table-asesores-container';
+
+    const banner = document.getElementById(bannerId);
+    const bText = document.getElementById(textId);
+    if (banner && bText) {
+        const label = type === 'regional' ? 'Regional' : (type === 'zona' ? 'Zona' : 'Director');
+        bText.innerHTML = `Filtrando asesores con <strong>&lt; 3 ventas</strong> por ${label}: <strong>${value}</strong>`;
+        banner.style.display = 'flex';
+    }
+
+    if (isAnt) {
+        renderAntBajaProdTables();
+        renderBajaProdAsesoresTableAnt();
+    } else {
+        renderBajaProdTablesActual();
+        renderBajaProdAsesoresTableActual();
+    }
+
+    const elTable = document.getElementById(tableContId);
+    if (elTable) elTable.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function clearBajaProdDrilldown(period) {
+    const isAnt = (period === 'ANT');
+    if (isAnt) {
+        currentBpDrilldownAnt = { type: null, value: null };
+        const banner = document.getElementById('ant-bp-drilldown-banner');
+        if (banner) banner.style.display = 'none';
+        renderAntBajaProdTables();
+        renderBajaProdAsesoresTableAnt();
+    } else {
+        currentBpDrilldownAct = { type: null, value: null };
+        const banner = document.getElementById('bp-drilldown-banner');
+        if (banner) banner.style.display = 'none';
+        renderBajaProdTablesActual();
+        renderBajaProdAsesoresTableActual();
+    }
+}
+
+window.drillDownBajaProd = drillDownBajaProd;
+window.clearBajaProdDrilldown = clearBajaProdDrilldown;
 
 window.exportarProductosCSV = exportarProductosCSV;
 
