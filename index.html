@@ -192588,7 +192588,7 @@ const PRODUCTOS_DATA = {
 
 
 
-                        <td class="num" style="color: #2563eb; font-weight: 700; text-align: center;">${formatter.format(r.VALOR_NOMINAL)}</td>
+                        <td class="num" style="text-align: center;">${r.VALOR_NOMINAL > 0 ? buildCompactCruceVal(r.VALOR_NOMINAL, r.DIR_NOMINAL, r.DIS_NOMINAL, '#2563eb', false, 'ACT', 'ZONA', r.ZONA) : '<span style="color: #64748b; font-weight: 700;">$ 0</span>'}</td>
 
 
 
