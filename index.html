@@ -211371,130 +211371,138 @@ function renderRadiografiaDetailOnly() {
                 </div>
             </div>
 
-            <!-- 2 Bloques Lado a Lado: MES ACTUAL vs MES ANTERIOR -->
-            <div class="rad-cards-2col" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; padding: 18px 20px; background: #f8fafc;">
-                
+            <!-- 2 Bloques Lado a Lado: MES ACTUAL vs MES ANTERIOR (Lenguaje claro para Asesor de Calle) -->
+            <div class="rad-cards-2col" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; padding: 18px 20px; background: #f8fafc;">
+
                 <!-- BLOQUE 1: MES ACTUAL -->
-                <div style="background: #ffffff; border-radius: 12px; border: 1px solid #bfdbfe; border-top: 5px solid #2563eb; padding: 16px 18px; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.06);">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px;">
-                        <div style="font-size: 0.86rem; font-weight: 900; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.4px;">
-                            🎯 MES ACTUAL — AVANCE Y PROYECCIÓN
+                <div style="background: #ffffff; border-radius: 12px; border: 1px solid #bfdbfe; border-top: 5px solid #2563eb; padding: 16px 18px; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.06); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                    <div>
+                        <div style="font-size: 0.88rem; font-weight: 900; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 12px;">
+                            🎯 MES ACTUAL — CÓMO VAS ESTE MES
                         </div>
-                    </div>
 
-                    <!-- KPIs Principales Mes Actual (con Cantidad de Ventas destacada) -->
-                    <div style="display: grid; grid-template-columns: 1fr 1fr 0.78fr; gap: 10px; margin-bottom: 12px;">
-                        <div style="background: #eff6ff; border-radius: 8px; padding: 10px 12px;">
-                            <div style="font-size: 0.70rem; font-weight: 800; color: #1e40af; text-transform: uppercase;">Nominal Realizado</div>
-                            <div style="font-size: 1.18rem; font-weight: 900; color: #1d4ed8; margin-top: 3px;">${radMoney(adv.act.llev)}</div>
-                        </div>
-                        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px;">
-                            <div style="font-size: 0.70rem; font-weight: 800; color: #64748b; text-transform: uppercase;">Presupuesto Meta</div>
-                            <div style="font-size: 1.18rem; font-weight: 900; color: #0f172a; margin-top: 3px;">${radMoney(adv.act.pres)}</div>
-                        </div>
-                        <div style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); border: 1.5px solid #60a5fa; border-radius: 8px; padding: 8px 10px; text-align: center; display: flex; flex-direction: column; justify-content: center;">
-                            <div style="font-size: 0.66rem; font-weight: 800; color: #1e40af; text-transform: uppercase; letter-spacing: 0.3px;">Cant. Ventas</div>
-                            <div style="font-size: 1.65rem; font-weight: 900; color: #1d4ed8; line-height: 1.05; margin-top: 2px;">${adv.act.cant}</div>
-                            <div style="font-size: 0.68rem; font-weight: 700; color: #1e3a8a;">${adv.act.cant === 1 ? 'venta' : 'ventas'}</div>
-                        </div>
-                    </div>
-
-                    <!-- Barra de Cumplimiento Mes Actual -->
-                    <div style="margin-bottom: 12px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                            <span style="font-size: 0.78rem; font-weight: 700; color: #334155;">Cumplimiento Actual</span>
-                            <span style="background: ${actSt.bg}; color: ${actSt.color}; padding: 2px 9px; border-radius: 10px; font-size: 0.80rem; font-weight: 900;">${adv.act.cumpl.toFixed(1)}%</span>
-                        </div>
-                        <div style="width: 100%; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
-                            <div style="width: ${Math.min(100, Math.max(0, adv.act.cumpl))}%; height: 100%; background: ${actSt.bar}; border-radius: 999px;"></div>
-                        </div>
-                    </div>
-
-                    <!-- Filas de Detalle Mes Actual -->
-                    <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; display: flex; flex-direction: column; gap: 7px; font-size: 0.83rem;">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="color: #475569; font-weight: 600;">📌 Nos falta frente al presupuesto:</span>
-                            ${faltaActHtml}
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; background: #f5f3ff; padding: 7px 10px; border-radius: 8px; border: 1px solid #ddd6fe;">
-                            <div>
-                                <div style="color: #5b21b6; font-weight: 800; font-size: 0.78rem;">📈 Proyección de Cierre</div>
-                                <div style="color: #7c3aed; font-size: 0.68rem;">Con ${diasLab} de ${diasHab} días hábiles</div>
+                        <!-- 3 Cajas Claras: Vendido + Presupuesto + Cantidad de Ventas -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 0.78fr; gap: 10px; margin-bottom: 12px;">
+                            <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 11px 12px;">
+                                <div style="font-size: 0.69rem; font-weight: 800; color: #1e40af; text-transform: uppercase;">Lo que llevas vendido</div>
+                                <div style="font-size: 1.24rem; font-weight: 900; color: #1d4ed8; margin-top: 4px;">${radMoney(adv.act.llev)}</div>
                             </div>
-                            <div style="text-align: right;">
-                                <div style="color: #5b21b6; font-weight: 900; font-size: 0.98rem;">${radMoney(adv.act.proy)}</div>
-                                <span style="background: ${proySt.bg}; color: ${proySt.color}; padding: 1px 7px; border-radius: 8px; font-size: 0.72rem; font-weight: 800;">${adv.act.proy_pct.toFixed(1)}% proyectado</span>
+                            <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 12px;">
+                                <div style="font-size: 0.69rem; font-weight: 800; color: #475569; text-transform: uppercase;">Tu Presupuesto</div>
+                                <div style="font-size: 1.24rem; font-weight: 900; color: #0f172a; margin-top: 4px;">${radMoney(adv.act.pres)}</div>
                             </div>
+                            <div style="background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); border: 1.5px solid #60a5fa; border-radius: 10px; padding: 8px 10px; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                                <div style="font-size: 0.66rem; font-weight: 800; color: #1e40af; text-transform: uppercase;">Ventas</div>
+                                <div style="font-size: 1.80rem; font-weight: 900; color: #1d4ed8; line-height: 1.0; margin-top: 2px;">${adv.act.cant}</div>
+                                <div style="font-size: 0.70rem; font-weight: 700; color: #1e3a8a; margin-top: 1px;">${adv.act.cant === 1 ? 'venta' : 'ventas'}</div>
+                            </div>
+                        </div>
+
+                        <!-- Caja Clara: Cumplimiento + Lo que falta para la meta -->
+                        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 14px; margin-bottom: 12px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                <div>
+                                    <div style="font-size: 0.74rem; font-weight: 800; color: #475569; text-transform: uppercase;">Avance de tu presupuesto</div>
+                                    <div style="font-size: 0.84rem; color: #334155; font-weight: 600; margin-top: 3px;">
+                                        ${adv.act.falta > 0
+                                            ? `📌 Te faltan <strong style="color: #dc2626; font-size: 0.94rem;">${radMoney(adv.act.falta)}</strong> para tu meta`
+                                            : `🎉 <strong style="color: #16a34a; font-size: 0.92rem;">¡Meta superada en +${radMoney(Math.abs(adv.act.falta))}!</strong>`}
+                                    </div>
+                                </div>
+                                <div style="text-align: right; background: ${actSt.bg}; color: ${actSt.color}; padding: 6px 13px; border-radius: 10px; min-width: 82px;">
+                                    <div style="font-size: 1.25rem; font-weight: 900; line-height: 1.05;">${adv.act.cumpl.toFixed(1)}%</div>
+                                    <div style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase;">cumplido</div>
+                                </div>
+                            </div>
+                            <div style="width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 9px;">
+                                <div style="width: ${Math.min(100, Math.max(0, adv.act.cumpl))}%; height: 100%; background: ${actSt.bar}; border-radius: 999px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyección de Cierre en lenguaje directo -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #f5f3ff; padding: 12px 14px; border-radius: 10px; border: 1.5px solid #ddd6fe;">
+                        <div>
+                            <div style="color: #5b21b6; font-weight: 900; font-size: 0.82rem;">📈 Si sigues a este ritmo, cierras en:</div>
+                            <div style="color: #7c3aed; font-size: 0.72rem; font-weight: 600; margin-top: 2px;">Calculado con ${diasLab} de ${diasHab} días hábiles</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="color: #5b21b6; font-weight: 900; font-size: 1.18rem; line-height: 1.1;">${radMoney(adv.act.proy)}</div>
+                            <span style="display: inline-block; margin-top: 3px; background: ${proySt.bg}; color: ${proySt.color}; padding: 2px 9px; border-radius: 8px; font-size: 0.76rem; font-weight: 900;">${adv.act.proy_pct.toFixed(1)}% de tu meta</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- BLOQUE 2: MES ANTERIOR (APROBADOS Y FILTROS) -->
-                <div style="background: #ffffff; border-radius: 12px; border: 1px solid #a7f3d0; border-top: 5px solid #059669; padding: 16px 18px; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.06);">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
-                        <div style="font-size: 0.86rem; font-weight: 900; color: #065f46; text-transform: uppercase; letter-spacing: 0.4px;">
-                            ✅ MES ANTERIOR — APROBACIONES Y FILTROS
-                        </div>
-                        <span style="background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; padding: 4px 12px; border-radius: 12px; font-size: 0.92rem; font-weight: 900;">
-                            ${adv.ant.cant_aprob} / ${adv.ant.cant} <span style="font-size: 0.74rem; font-weight: 700;">ventas aprob.</span>
-                        </span>
+                <!-- BLOQUE 2: MES ANTERIOR (LO QUE CANTÓ, LO APROBADO VS META, APROBADO VS CANTADO Y FILTROS) -->
+                <div style="background: #ffffff; border-radius: 12px; border: 1px solid #a7f3d0; border-top: 5px solid #059669; padding: 16px 18px; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.06); display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-size: 0.88rem; font-weight: 900; color: #065f46; text-transform: uppercase; letter-spacing: 0.4px;">
+                        ✅ MES ANTERIOR — TU RESULTADO Y APROBACIONES
                     </div>
 
-                    <!-- KPIs Principales Mes Anterior -->
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
-                        <div style="background: #ecfdf5; border-radius: 8px; padding: 10px 12px; border: 1px solid #a7f3d0;">
-                            <div style="font-size: 0.70rem; font-weight: 800; color: #047857; text-transform: uppercase;">Nominal Aprobado Total</div>
-                            <div style="font-size: 1.18rem; font-weight: 900; color: #047857; margin-top: 2px;">${radMoney(adv.ant.aprob)}</div>
-                            <div style="font-size: 0.76rem; color: #065f46; font-weight: 700; margin-top: 3px;"><strong style="font-size: 0.94rem; font-weight: 900;">${adv.ant.cant_aprob}</strong> ventas (Aprob + SC + Ncp)</div>
+                    <!-- 1. Lo que Cantó (Realizó) vs Tu Presupuesto -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 0.78fr; gap: 9px;">
+                        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 11px;">
+                            <div style="font-size: 0.67rem; font-weight: 800; color: #1e40af; text-transform: uppercase;">Lo que cantaste</div>
+                            <div style="font-size: 1.12rem; font-weight: 900; color: #1d4ed8; margin-top: 2px;">${radMoney(adv.ant.llev)}</div>
+                            <div style="font-size: 0.78rem; font-weight: 800; color: #1e3a8a; margin-top: 2px;"><strong style="font-size: 0.96rem;">${adv.ant.cant}</strong> ${adv.ant.cant === 1 ? 'venta' : 'ventas'}</div>
                         </div>
-                        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px;">
-                            <div style="font-size: 0.70rem; font-weight: 800; color: #64748b; text-transform: uppercase;">Realizado vs Presupuesto Ant.</div>
-                            <div style="font-size: 1.12rem; font-weight: 900; color: #1e40af; margin-top: 2px;">${radMoney(adv.ant.llev)}</div>
-                            <div style="font-size: 0.74rem; color: #475569; font-weight: 700; margin-top: 3px;">Meta: ${radMoney(adv.ant.pres)} · <strong style="font-size: 0.92rem; font-weight: 900; color: #1e3a8a;">${adv.ant.cant}</strong> vtas</div>
+                        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 11px;">
+                            <div style="font-size: 0.67rem; font-weight: 800; color: #475569; text-transform: uppercase;">Tu Presupuesto</div>
+                            <div style="font-size: 1.12rem; font-weight: 900; color: #0f172a; margin-top: 2px;">${radMoney(adv.ant.pres)}</div>
+                            <div style="font-size: 0.70rem; font-weight: 600; color: #64748b; margin-top: 3px;">Meta mes anterior</div>
                         </div>
-                    </div>
-
-                    <!-- Barra 1: % Aprobado sobre lo Realizado -->
-                    <div style="margin-bottom: 10px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                            <span style="font-size: 0.78rem; font-weight: 800; color: #065f46;">✅ Aprobado sobre lo Realizado</span>
-                            <span style="background: ${antAprobRealSt.bg}; color: ${antAprobRealSt.color}; padding: 2px 9px; border-radius: 10px; font-size: 0.80rem; font-weight: 900;">${adv.ant.pct_real.toFixed(1)}%</span>
-                        </div>
-                        <div style="width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
-                            <div style="width: ${Math.min(100, Math.max(0, adv.ant.pct_real))}%; height: 100%; background: ${antAprobRealSt.bar}; border-radius: 999px;"></div>
+                        <div style="background: ${antRealPresSt.bg}; border: 1px solid ${antRealPresSt.bar}; border-radius: 10px; padding: 8px 8px; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                            <div style="font-size: 0.63rem; font-weight: 800; color: ${antRealPresSt.color}; text-transform: uppercase;">Cumpliste</div>
+                            <div style="font-size: 1.28rem; font-weight: 900; color: ${antRealPresSt.color}; line-height: 1.1; margin-top: 2px;">${antRealVsPres.toFixed(1)}%</div>
+                            <div style="font-size: 0.64rem; font-weight: 700; color: ${antRealPresSt.color}; opacity: 0.9;">de tu meta</div>
                         </div>
                     </div>
 
-                    <!-- Barra 2: % Realizado vs Presupuesto Mes Anterior -->
-                    <div style="margin-bottom: 10px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                            <span style="font-size: 0.78rem; font-weight: 800; color: #1e3a8a;">📊 Realizado vs Presupuesto Ant.</span>
-                            <span style="background: ${antRealPresSt.bg}; color: ${antRealPresSt.color}; padding: 2px 9px; border-radius: 10px; font-size: 0.80rem; font-weight: 900;">${antRealVsPres.toFixed(1)}%</span>
-                        </div>
-                        <div style="width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
-                            <div style="width: ${Math.min(100, Math.max(0, antRealVsPres))}%; height: 100%; background: ${antRealPresSt.bar}; border-radius: 999px;"></div>
-                        </div>
-                    </div>
-
-                    <!-- Resumen: Aprobado frente a Presupuesto Ant. -->
-                    <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 10px; margin-bottom: 10px; font-size: 0.75rem;">
-                        <span style="color: #475569; font-weight: 700;">🎯 Aprobado frente al Presupuesto Ant.</span>
-                        <span style="background: ${antPresSt.bg}; color: ${antPresSt.color}; padding: 1px 8px; border-radius: 10px; font-weight: 900;">${adv.ant.pct_pres.toFixed(1)}%</span>
-                    </div>
-
-                    <!-- Caja Resaltada: Contratos en Filtro (Sin Aprobar) -->
-                    <div style="background: ${adv.ant.cant_filtro > 0 ? '#fff1f2' : '#f0fdf4'}; border: 1.5px solid ${adv.ant.cant_filtro > 0 ? '#fda4af' : '#86efac'}; border-radius: 9px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center;">
+                    <!-- 2. Lo que tienes Aprobado vs Tu Presupuesto -->
+                    <div style="background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 10px; padding: 10px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
                         <div>
-                            <div style="font-size: 0.76rem; font-weight: 900; color: ${adv.ant.cant_filtro > 0 ? '#991b1b' : '#166534'};">
-                                ${adv.ant.cant_filtro > 0 ? '🚨 Contratos en Filtro (Sin Aprobar)' : '✅ Sin Contratos en Filtro'}
+                            <div style="font-size: 0.70rem; font-weight: 900; color: #065f46; text-transform: uppercase;">✅ Aprobado vs. tu Presupuesto</div>
+                            <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 3px;">
+                                <span style="font-size: 1.24rem; font-weight: 900; color: #047857;">${radMoney(adv.ant.aprob)}</span>
+                                <span style="background: #d1fae5; color: #065f46; border: 1px solid #34d399; padding: 2px 8px; border-radius: 8px; font-size: 0.82rem; font-weight: 900;">${adv.ant.cant_aprob} ${adv.ant.cant_aprob === 1 ? 'venta' : 'ventas'}</span>
                             </div>
-                            <div style="font-size: 0.70rem; color: ${adv.ant.cant_filtro > 0 ? '#be123c' : '#15803d'}; font-weight: 600;">
-                                ${adv.ant.cant_filtro > 0 ? `${adv.ant.cant_filtro} contrato(s) pendiente(s) por recuperar` : 'Todas las ventas del mes anterior aprobadas'}
+                            <div style="font-size: 0.71rem; color: #047857; font-weight: 600; margin-top: 2px;">De tu presupuesto de <strong>${radMoney(adv.ant.pres)}</strong></div>
+                        </div>
+                        <div style="text-align: center; background: ${antPresSt.bg}; color: ${antPresSt.color}; border: 1px solid ${antPresSt.bar}; padding: 6px 12px; border-radius: 10px; min-width: 82px;">
+                            <div style="font-size: 1.24rem; font-weight: 900; line-height: 1.05;">${adv.ant.pct_pres.toFixed(1)}%</div>
+                            <div style="font-size: 0.63rem; font-weight: 800; text-transform: uppercase;">de tu meta</div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Lo que Aprobaste vs Lo que Cantaste -->
+                    <div style="background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 10px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <div>
+                            <div style="font-size: 0.70rem; font-weight: 900; color: #1e3a8a; text-transform: uppercase;">📋 Aprobado vs. lo que cantaste</div>
+                            <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 3px;">
+                                <span style="font-size: 1.12rem; font-weight: 900; color: #1d4ed8;">${adv.ant.cant_aprob} de ${adv.ant.cant} ventas</span>
+                                <span style="font-size: 0.78rem; font-weight: 700; color: #1e40af;">aprobadas</span>
+                            </div>
+                            <div style="font-size: 0.71rem; color: #334155; font-weight: 600; margin-top: 2px;"><strong>${radMoney(adv.ant.aprob)}</strong> aprobados de <strong>${radMoney(adv.ant.llev)}</strong> cantados</div>
+                        </div>
+                        <div style="text-align: center; background: ${antAprobRealSt.bg}; color: ${antAprobRealSt.color}; border: 1px solid ${antAprobRealSt.bar}; padding: 6px 12px; border-radius: 10px; min-width: 82px;">
+                            <div style="font-size: 1.24rem; font-weight: 900; line-height: 1.05;">${adv.ant.pct_real.toFixed(1)}%</div>
+                            <div style="font-size: 0.63rem; font-weight: 800; text-transform: uppercase;">aprobado</div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Pendiente en Filtro (Sin Aprobar) -->
+                    <div style="background: ${adv.ant.cant_filtro > 0 ? '#fff1f2' : '#f0fdf4'}; border: 1.5px solid ${adv.ant.cant_filtro > 0 ? '#fda4af' : '#86efac'}; border-radius: 10px; padding: 9px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <div>
+                            <div style="font-size: 0.74rem; font-weight: 900; color: ${adv.ant.cant_filtro > 0 ? '#991b1b' : '#166534'}; text-transform: uppercase;">
+                                ${adv.ant.cant_filtro > 0 ? '🚨 Pendiente en Filtro (Sin aprobar)' : '✅ Sin ventas en Filtro'}
+                            </div>
+                            <div style="font-size: 0.76rem; color: ${adv.ant.cant_filtro > 0 ? '#be123c' : '#15803d'}; font-weight: 700; margin-top: 2px;">
+                                ${adv.ant.cant_filtro > 0 ? `<strong style="font-size: 0.94rem;">${adv.ant.cant_filtro}</strong> ${adv.ant.cant_filtro === 1 ? 'venta pendiente' : 'ventas pendientes'} por recuperar` : 'Todas tus ventas del mes anterior fueron aprobadas'}
                             </div>
                         </div>
                         <div style="text-align: right;">
-                            <div style="font-size: 1.05rem; font-weight: 900; color: ${adv.ant.cant_filtro > 0 ? '#b91c1c' : '#16a34a'};">${radMoney(adv.ant.nom_filtro)}</div>
-                            <div style="font-size: 0.67rem; color: #64748b; font-weight: 700;">Nominal en filtro</div>
+                            <div style="font-size: 1.12rem; font-weight: 900; color: ${adv.ant.cant_filtro > 0 ? '#b91c1c' : '#16a34a'};">${radMoney(adv.ant.nom_filtro)}</div>
+                            <div style="font-size: 0.67rem; color: #64748b; font-weight: 700;">Por recuperar</div>
                         </div>
                     </div>
                 </div>
