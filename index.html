@@ -211819,26 +211819,20 @@ function renderFiltrosDashboard() {
 
     container.innerHTML = `
         <!-- Banner Ejecutivo de Filtros -->
-        <div style="background: linear-gradient(135deg, #450a0a 0%, #991b1b 55%, #1B365D 100%); border-radius: 14px; padding: 18px 24px; color: #ffffff; margin-bottom: 16px; box-shadow: 0 4px 16px rgba(153, 27, 27, 0.16); border-left: 6px solid #f59e0b; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
-            <div>
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px; flex-wrap: wrap;">
-                    <span style="font-size: 1.5rem;">🔎</span>
-                    <h2 style="margin: 0; font-size: 1.2rem; font-weight: 900; letter-spacing: 0.4px;">CENTRAL DE CONTRATOS EN FILTRO</h2>
-                    <span style="background: rgba(245, 158, 11, 0.25); border: 1px solid #fbbf24; color: #fef3c7; font-size: 0.72rem; font-weight: 800; padding: 2px 10px; border-radius: 12px; text-transform: uppercase;">Recuperación de Ventas</span>
-                </div>
-                <p style="margin: 0; font-size: 0.84rem; color: #fee2e2;">
-                    Exclusivo para contratos sin aprobar. Filtra por Director, Regional, Zona (ej. Tuluá) o Asesor y descarga el listado organizado por asesor para gestionar su recuperación.
-                </p>
+        <div style="background: linear-gradient(135deg, #1B365D 0%, #24477a 55%, #1e40af 100%); border-radius: 14px; padding: 16px 24px; color: #ffffff; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(27, 54, 93, 0.18); border-left: 5px solid #38bdf8; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 1.45rem; line-height: 1;">🔎</span>
+                <h2 style="margin: 0; color: #ffffff; font-size: 1.22rem; font-weight: 800; letter-spacing: 0.5px;">CENTRAL DE CONTRATOS EN FILTRO</h2>
             </div>
             <!-- 2 Botones Principales: MES ANTERIOR vs MES ACTUAL -->
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button type="button" onclick="setFiltrosPeriod('ANT')" style="padding: 10px 18px; border-radius: 10px; border: 2px solid ${isAnt ? '#fbbf24' : 'rgba(255,255,255,0.3)'}; background: ${isAnt ? '#ffffff' : 'rgba(255,255,255,0.12)'}; color: ${isAnt ? '#991b1b' : '#ffffff'}; font-size: 0.84rem; font-weight: 900; cursor: pointer; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; box-shadow: ${isAnt ? '0 4px 12px rgba(0,0,0,0.2)' : 'none'};">
+                <button type="button" onclick="setFiltrosPeriod('ANT')" style="padding: 9px 18px; border-radius: 10px; border: 1.5px solid ${isAnt ? '#93c5fd' : 'rgba(255,255,255,0.28)'}; background: ${isAnt ? '#ffffff' : 'rgba(255,255,255,0.10)'}; color: ${isAnt ? '#1B365D' : '#e2e8f0'}; font-size: 0.83rem; font-weight: 800; cursor: pointer; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; box-shadow: ${isAnt ? '0 4px 12px rgba(15,23,42,0.20)' : 'none'}; transition: all 0.15s ease;">
                     <span>📆 FILTROS MES ANTERIOR</span>
-                    <span style="font-size: 0.72rem; font-weight: 700; opacity: 0.9;">${allAnt.length} contratos · ${radMoney(nomAnt)}</span>
+                    <span style="font-size: 0.72rem; font-weight: 700; color: ${isAnt ? '#2563eb' : '#cbd5e1'};">${allAnt.length} contratos · ${radMoney(nomAnt)}</span>
                 </button>
-                <button type="button" onclick="setFiltrosPeriod('ACT')" style="padding: 10px 18px; border-radius: 10px; border: 2px solid ${!isAnt ? '#38bdf8' : 'rgba(255,255,255,0.3)'}; background: ${!isAnt ? '#ffffff' : 'rgba(255,255,255,0.12)'}; color: ${!isAnt ? '#1e3a8a' : '#ffffff'}; font-size: 0.84rem; font-weight: 900; cursor: pointer; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; box-shadow: ${!isAnt ? '0 4px 12px rgba(0,0,0,0.2)' : 'none'};">
+                <button type="button" onclick="setFiltrosPeriod('ACT')" style="padding: 9px 18px; border-radius: 10px; border: 1.5px solid ${!isAnt ? '#93c5fd' : 'rgba(255,255,255,0.28)'}; background: ${!isAnt ? '#ffffff' : 'rgba(255,255,255,0.10)'}; color: ${!isAnt ? '#1B365D' : '#e2e8f0'}; font-size: 0.83rem; font-weight: 800; cursor: pointer; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; box-shadow: ${!isAnt ? '0 4px 12px rgba(15,23,42,0.20)' : 'none'}; transition: all 0.15s ease;">
                     <span>🎯 FILTROS MES ACTUAL</span>
-                    <span style="font-size: 0.72rem; font-weight: 700; opacity: 0.9;">${allAct.length} contratos · ${radMoney(nomAct)}</span>
+                    <span style="font-size: 0.72rem; font-weight: 700; color: ${!isAnt ? '#2563eb' : '#cbd5e1'};">${allAct.length} contratos · ${radMoney(nomAct)}</span>
                 </button>
             </div>
         </div>
