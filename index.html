@@ -195103,21 +195103,10 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
 
                             <th onclick="sortPresupuesto('NOMBRE ASESOR')">Nombre Asesor ↕</th>
-
-
-
+                            ${isNoCumplen ? `<th onclick="sortPresupuesto('DIAS_ANTIGUEDAD')" style="text-align: center;">Fecha Ingreso / Antigüedad ↕</th>` : ''}
                             <th onclick="sortPresupuesto('REGIONAL')">Regional ↕</th>
-
-
-
                             <th onclick="sortPresupuesto('ZONA')">Zona ↕</th>
-
-
-
                             <th onclick="sortPresupuesto('DIRECTOR')">Director ↕</th>
-
-
-
                             <th onclick="sortPresupuesto('LLEVAMOS')" class="num">Llevamos ↕</th>
 
 
@@ -195187,25 +195176,11 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
 
                             <th onclick="sortPresupuesto('NOMBRE ASESOR')">Nombre Asesor ↕</th>
-
-
-
+                            ${isRiesgoTotal ? `<th onclick="sortPresupuesto('TIPO DE ASESOR')" style="text-align: center;">Tipo Asesor ↕</th><th onclick="sortPresupuesto('DIAS_ANTIGUEDAD')" style="text-align: center;">Fecha Ingreso / Antigüedad ↕</th>` : ''}
                             <th onclick="sortPresupuesto('REGIONAL')">Regional ↕</th>
-
-
-
                             <th onclick="sortPresupuesto('ZONA')">Zona ↕</th>
-
-
-
                             <th onclick="sortPresupuesto('DIRECTOR')">Director ↕</th>
-
-
-
                             <th onclick="sortPresupuesto('PRESUPUESTO')" class="num">Presupuesto ↕</th>
-
-
-
                             <th onclick="sortPresupuesto('LLEVAMOS')" class="num">Llevamos ↕</th>
 
 
@@ -195411,7 +195386,10 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
 
 
-                           (r.DIRECTOR || '').toLowerCase().includes(query);
+                           (r.DIRECTOR || '').toLowerCase().includes(query) ||
+                           (r["TIPO DE ASESOR"] || '').toLowerCase().includes(query) ||
+                           (r.ANTIGUEDAD_LABEL || '').toLowerCase().includes(query) ||
+                           (r.FECHA_INGRESO || '').toLowerCase().includes(query);
 
 
 
@@ -195551,7 +195529,7 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
 
 
-                const colSpan = (isEfectividad || isProyeccion || isNoCumplen) ? 8 : 9;
+                const colSpan = isRiesgoTotal ? 11 : (isNoCumplen ? 10 : (isEfectividad ? 8 : 9));
 
 
 
@@ -195752,21 +195730,10 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
 
                         <td style="font-weight: 600;">${r["NOMBRE ASESOR"]}</td>
-
-
-
+                        ${isNoCumplen ? `<td style="text-align: center;">${renderAntiguedadBadge(r)}</td>` : ''}
                         <td>${r.REGIONAL}</td>
-
-
-
                         <td>${r.ZONA}</td>
-
-
-
                         <td>${r.DIRECTOR}</td>
-
-
-
                         <td class="num" style="color: #6d28d9; font-weight: 600;">${formatter.format(r.LLEVAMOS)}</td>
 
 
@@ -195820,21 +195787,10 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
 
                         <td>${labelTotal}</td>
-
-
-
+                        ${isNoCumplen ? `<td>-</td>` : ''}
                         <td>-</td>
-
-
-
                         <td>-</td>
-
-
-
                         <td>-</td>
-
-
-
                         <td class="num" style="color: #6d28d9;">${formatter.format(sumLlev)}</td>
 
 
@@ -195980,33 +195936,17 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
 
                     const tr = document.createElement('tr');
-
-
-
+                    const isDirR = (r["TIPO DE ASESOR"] || '').toUpperCase().includes('DIRECT');
+                    const tipoBadgeR = isDirR
+                        ? '<span style="background:#dbeafe; color:#1e40af; font-weight:800; font-size:0.72rem; padding:2px 7px; border-radius:4px;">DIRECTO</span>'
+                        : '<span style="background:#f3e8ff; color:#6b21a8; font-weight:800; font-size:0.72rem; padding:2px 7px; border-radius:4px;">DISTRIBUIDOR</span>';
                     tr.innerHTML = `
-
-
-
                         <td style="font-weight: 600;">${r["NOMBRE ASESOR"]}</td>
-
-
-
+                        ${isRiesgoTotal ? `<td style="text-align: center;">${tipoBadgeR}</td><td style="text-align: center;">${renderAntiguedadBadge(r)}</td>` : ''}
                         <td>${r.REGIONAL}</td>
-
-
-
                         <td>${r.ZONA}</td>
-
-
-
                         <td>${r.DIRECTOR}</td>
-
-
-
                         <td class="num">${formatter.format(r.PRESUPUESTO)}</td>
-
-
-
                         <td class="num" style="color: #6d28d9; font-weight: 700;">${formatter.format(r.LLEVAMOS)}</td>
 
 
@@ -196047,26 +195987,12 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
 
 
-                        <td>TOTAL CONSOLIDADO (${data.length} asesores)</td>
-
-
-
+                        <td>${isRiesgoTotal ? `TOTAL EN RIESGO (${data.length} asesores)` : `TOTAL CONSOLIDADO (${data.length} asesores)`}</td>
+                        ${isRiesgoTotal ? `<td>-</td><td>-</td>` : ''}
                         <td>-</td>
-
-
-
                         <td>-</td>
-
-
-
                         <td>-</td>
-
-
-
                         <td class="num">${formatter.format(sumPres)}</td>
-
-
-
                         <td class="num" style="color: #6d28d9;">${formatter.format(sumLlev)}</td>
 
 
@@ -204847,7 +204773,7 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
                             <th onclick="sortPresupuestoAnt('DIRECTOR')">Director ↕</th>
 
                             <th onclick="sortPresupuestoAnt('TIPO DE ASESOR')">Tipo Asesor ↕</th>
-
+                            <th onclick="sortPresupuestoAnt('DIAS_ANTIGUEDAD')" style="text-align: center;">Fecha Ingreso / Antigüedad ↕</th>
                             <th onclick="sortPresupuestoAnt('PRESUPUESTO')" class="num">Presupuesto ↕</th>
 
                             <th onclick="sortPresupuestoAnt('APROBADO')" class="num">Valor Nominal Aprobado ↕</th>
@@ -204938,7 +204864,10 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
                     r.ZONA.toLowerCase().includes(searchVal) ||
 
-                    r.DIRECTOR.toLowerCase().includes(searchVal)
+                    r.DIRECTOR.toLowerCase().includes(searchVal) ||
+                    (r["TIPO DE ASESOR"] || '').toLowerCase().includes(searchVal) ||
+                    (r.ANTIGUEDAD_LABEL || '').toLowerCase().includes(searchVal) ||
+                    (r.FECHA_INGRESO || '').toLowerCase().includes(searchVal)
 
                 );
 
@@ -205038,7 +204967,7 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
             if (!rows.length) {
 
-                const colSpan = (isNoCumplen || isRiesgoTotal) ? 9 : (isEfectividad ? 8 : 9);
+                const colSpan = (isNoCumplen || isRiesgoTotal) ? 10 : (isEfectividad ? 8 : 9);
 
                 tbody.innerHTML = `<tr><td colspan="${colSpan}" style="text-align:center; padding: 20px; color: var(--text-muted);">${(isNoCumplen || isRiesgoTotal) ? (isNoCumplen ? '🎉 ¡Excelente! No se registran asesores directos en incumplimiento con los filtros actuales.' : '🎉 ¡Excelente! No se registran asesores en incumplimiento con los filtros actuales.') : 'No se encontraron asesores con los filtros seleccionados.'}</td></tr>`;
 
@@ -205091,7 +205020,7 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
                             <td>${r.DIRECTOR}</td>
 
                             <td><span style="font-size: 0.75rem; ${tipoBadgeStyle} padding: 2px 6px; border-radius: 4px; font-weight: 700;">${r["TIPO DE ASESOR"]}</span></td>
-
+                            <td style="text-align: center;">${renderAntiguedadBadge(r)}</td>
                             <td class="num">${formatter.format(r.PRESUPUESTO)}</td>
 
                             <td class="num" style="color: #047857; font-weight: 700;">${formatter.format(r.APROBADO)}</td>
@@ -205220,7 +205149,7 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
                     <tr style="background-color: #fee2e2; font-weight: 800; border-top: 2px solid #b91c1c;">
 
-                        <td colspan="5">TOTALES (${rows.length} ${isNoCumplen ? 'Asesores Directos en Riesgo' : 'Asesores en Riesgo'})</td>
+                        <td colspan="6">TOTALES (${rows.length} ${isNoCumplen ? 'Asesores Directos en Riesgo' : 'Asesores en Riesgo'})</td>
 
                         <td class="num">${formatter.format(totPres)}</td>
 
