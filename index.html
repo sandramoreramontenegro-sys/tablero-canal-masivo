@@ -1685,6 +1685,24 @@
             background: #eef2ff;
             border-color: #4f46e5;
         }
+        .cruce-view-btn.pareto-pill {
+            background: #f5f3ff;
+            border: 2px solid #7c3aed;
+            color: #5b21b6;
+            font-weight: 800;
+        }
+        .cruce-view-btn.pareto-pill:hover {
+            background: #ede9fe;
+            border-color: #6d28d9;
+            color: #4c1d95;
+        }
+        .cruce-view-btn.pareto-pill.pareto-on {
+            background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%) !important;
+            color: #ffffff !important;
+            border-color: #4c1d95 !important;
+            box-shadow: 0 4px 12px rgba(109, 40, 217, 0.40) !important;
+        }
+
         .cruce-view-btn.dir-pill.active {
             background: linear-gradient(135deg, #4f46e5, #4338ca) !important;
             color: #ffffff !important;
@@ -4658,6 +4676,10 @@
                     <span>👔</span> Consolidado Directores
                 </button>
 
+                <button type="button" id="btn-view-pareto-act" class="cruce-view-btn pareto-pill" onclick="toggleCrucePareto('act')" title="Muestra % de participación sobre el total global y acumulado Pareto 80/20">
+                    <span>📊</span> Pareto 80/20
+                </button>
+
 
 
             </div>
@@ -7072,6 +7094,10 @@
 
                 <button type="button" id="btn-ant-view-dir" class="cruce-view-btn dir-pill" onclick="switchCruceViewAnt('dir')">
                     <span>👔</span> Consolidado Directores
+                </button>
+
+                <button type="button" id="btn-ant-view-pareto" class="cruce-view-btn pareto-pill" onclick="toggleCrucePareto('ant')" title="Muestra % de participación sobre el total global y acumulado Pareto 80/20">
+                    <span>📊</span> Pareto 80/20
                 </button>
 
             </div>
@@ -196987,6 +197013,144 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
 
 
+        var cruceParetoState = { act: false, ant: false };
+
+        function toggleCrucePareto(per) {
+            cruceParetoState[per] = !cruceParetoState[per];
+            const isOn = cruceParetoState[per];
+            const btn = document.getElementById(per === 'act' ? 'btn-view-pareto-act' : 'btn-ant-view-pareto');
+            if (btn) {
+                btn.classList.toggle('pareto-on', isOn);
+                btn.innerHTML = isOn ? '<span>✅</span> Pareto 80/20 (Activo)' : '<span>📊</span> Pareto 80/20';
+            }
+            if (per === 'act') {
+                if (isOn) {
+                    const metricCol = (currentCruceMode === 'efectividad') ? 'VALOR_NOMINAL_APROBADO' : 'VALOR_NOMINAL';
+                    cruceRegSort = { col: metricCol, asc: false };
+                    cruceZonaSort = { col: metricCol, asc: false };
+                    if (currentCruceView === 'dir') switchCruceView('both');
+                }
+                renderCruceRegionalTable();
+                renderCruceZonaTable();
+            } else {
+                if (isOn) {
+                    const metricCol = (currentCruceModeAnt === 'efectividad') ? 'VALOR_NOMINAL_APROBADO' : 'VALOR_NOMINAL';
+                    cruceRegSortStateAnt = { col: metricCol, asc: false };
+                    cruceZonaSortStateAnt = { col: metricCol, asc: false };
+                    if (currentCruceViewAnt === 'dir') switchCruceViewAnt('both');
+                }
+                renderAntCruceRegionalTable();
+                renderAntCruceZonaTable();
+            }
+        }
+
+        function applyParetoOverlay(thead, tbody, tfoot, cardEl, rowsArr, metricKey, isEnabled, entityPlural) {
+            if (cardEl) {
+                const oldB = cardEl.querySelector('[data-pareto-banner="1"]');
+                if (oldB) oldB.remove();
+            }
+            if (!isEnabled || !thead || !tbody || !rowsArr || !rowsArr.length) return;
+
+            const trHead = thead.querySelector('tr');
+            const bodyRows = tbody.querySelectorAll('tr');
+            if (!trHead || bodyRows.length !== rowsArr.length) return;
+
+            const totalVal = rowsArr.reduce((acc, r) => acc + (Number(r[metricKey]) || 0), 0);
+
+            // 1. Agregar 2 columnas moradas bien diferenciadas al encabezado
+            const thPart = document.createElement('th');
+            thPart.style.cssText = 'background: #5b21b6; color: #ffffff; text-align: center; white-space: nowrap; border-left: 2px solid #c4b5fd;';
+            thPart.title = 'Porcentaje de participación sobre el total global';
+            thPart.innerHTML = '% Part. Global';
+
+            const thAcum = document.createElement('th');
+            thAcum.style.cssText = 'background: #4c1d95; color: #ffffff; text-align: center; white-space: nowrap;';
+            thAcum.title = 'Porcentaje acumulado Pareto (80/20)';
+            thAcum.innerHTML = 'Pareto Acum.';
+
+            trHead.appendChild(thPart);
+            trHead.appendChild(thAcum);
+
+            // 2. Calcular % Participación y % Acumulado fila por fila
+            let cumPct = 0;
+            let top80Count = 0;
+            let top80Sum = 0;
+            let top80PctFinal = 0;
+
+            rowsArr.forEach((r, i) => {
+                const val = Number(r[metricKey]) || 0;
+                const pct = totalVal > 0 ? (val / totalVal * 100) : 0;
+                const prevCum = cumPct;
+                cumPct += pct;
+                const isTop80 = (val > 0 && prevCum < 80.0);
+                if (isTop80) {
+                    top80Count++;
+                    top80Sum += val;
+                    top80PctFinal = cumPct;
+                }
+
+                const tr = bodyRows[i];
+                const tdPart = document.createElement('td');
+                tdPart.style.cssText = 'background: #f5f3ff; color: #5b21b6; font-weight: 800; text-align: center; white-space: nowrap; border-left: 2px solid #ddd6fe; padding: 6px 8px;';
+                const barW = Math.min(100, Math.round(pct * 3));
+                tdPart.innerHTML = `
+                    <div style="font-size: 0.82rem; font-weight: 900; color: #5b21b6;">${pct.toFixed(1)} %</div>
+                    <div style="width: 52px; height: 4px; background: #ddd6fe; border-radius: 99px; margin: 2px auto 0; overflow: hidden;">
+                        <div style="width: ${barW}%; height: 100%; background: #7c3aed; border-radius: 99px;"></div>
+                    </div>
+                `;
+
+                const tdAcum = document.createElement('td');
+                tdAcum.style.cssText = `background: ${isTop80 ? '#ede9fe' : '#f8fafc'}; text-align: center; white-space: nowrap; padding: 6px 8px;`;
+                const badgeTop = isTop80
+                    ? `<span style="display:inline-block; background:#6d28d9; color:#ffffff; font-size:0.63rem; font-weight:900; padding:1px 6px; border-radius:8px; margin-top:2px;">🏆 TOP 80%</span>`
+                    : `<span style="display:inline-block; background:#e2e8f0; color:#64748b; font-size:0.62rem; font-weight:700; padding:1px 6px; border-radius:8px; margin-top:2px;">20% rest.</span>`;
+                tdAcum.innerHTML = `
+                    <div style="font-size: 0.78rem; font-weight: 800; color: ${isTop80 ? '#4c1d95' : '#64748b'};">${Math.min(100, cumPct).toFixed(1)} %</div>
+                    ${badgeTop}
+                `;
+
+                tr.appendChild(tdPart);
+                tr.appendChild(tdAcum);
+            });
+
+            // 3. Agregar totales al tfoot
+            if (tfoot) {
+                const trFoot = tfoot.querySelector('tr');
+                if (trFoot) {
+                    const tdFP = document.createElement('td');
+                    tdFP.style.cssText = 'background: #ede9fe; color: #4c1d95; font-weight: 900; text-align: center; border-left: 2px solid #c4b5fd; white-space: nowrap;';
+                    tdFP.innerHTML = totalVal > 0 ? '100.0 %' : '0.0 %';
+
+                    const tdFA = document.createElement('td');
+                    tdFA.style.cssText = 'background: #4c1d95; color: #ffffff; font-weight: 900; text-align: center; font-size: 0.72rem; white-space: nowrap;';
+                    tdFA.innerHTML = `🏆 ${top80Count}/${rowsArr.length} = ${Math.min(100, top80PctFinal).toFixed(0)}%`;
+
+                    trFoot.appendChild(tdFP);
+                    trFoot.appendChild(tdFA);
+                }
+            }
+
+            // 4. Banner ejecutivo resumen Pareto 80/20 justo arriba de la tabla
+            if (cardEl && totalVal > 0) {
+                const pctEnt = Math.round((top80Count / rowsArr.length) * 100);
+                const banner = document.createElement('div');
+                banner.setAttribute('data-pareto-banner', '1');
+                banner.style.cssText = 'background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border-top: 1px solid #ddd6fe; border-bottom: 1.5px solid #c4b5fd; padding: 8px 14px; font-size: 0.78rem; color: #4c1d95; font-weight: 700; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;';
+                banner.innerHTML = `
+                    <span>📊 <strong>PARETO 80/20:</strong> Solo <strong>${top80Count} de ${rowsArr.length} ${entityPlural}</strong> (${pctEnt}%) generan el <strong>${Math.min(100, top80PctFinal).toFixed(1)}%</strong> de la venta global (<strong>${formatter.format(top80Sum)}</strong> de ${formatter.format(totalVal)}).</span>
+                    <span style="background: #6d28d9; color: #ffffff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;">🏆 Columna morada = Peso sobre el global</span>
+                `;
+                const toolbar = cardEl.querySelector('.table-toolbar');
+                if (toolbar && toolbar.nextSibling) {
+                    cardEl.insertBefore(banner, toolbar.nextSibling);
+                } else {
+                    cardEl.prepend(banner);
+                }
+            }
+        }
+        window.toggleCrucePareto = toggleCrucePareto;
+
         function renderCruceRegionalTable() {
 
 
@@ -198100,24 +198264,11 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
 
                         <td class="num" style="font-size: 0.95rem; color: #0f2d59; text-align: center;">${totalCumpl.toFixed(1)} %</td>
-
-
-
                     </tr>
-
-
-
                 `;
-
-
-
             }
-
-
-
+            applyParetoOverlay(thead, tbody, tfoot, regCard, dataArr, isEfectividad ? 'VALOR_NOMINAL_APROBADO' : 'VALOR_NOMINAL', cruceParetoState.act, 'regionales');
         }
-
-
 
         // ==========================================
 
@@ -199506,24 +199657,11 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
 
 
                         <td class="num" style="font-size: 0.95rem; color: #0f2d59; text-align: center;">${totalCumpl.toFixed(1)} %</td>
-
-
-
                     </tr>
-
-
-
                 `;
-
-
-
             }
-
-
-
+            applyParetoOverlay(thead, tbody, tfoot, zonaCard, dataArr, isEfectividad ? 'VALOR_NOMINAL_APROBADO' : 'VALOR_NOMINAL', cruceParetoState.act, 'zonas');
         }
-
-
 
         function renderPresupuestoCharts() {
 
@@ -202610,16 +202748,11 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
                         <td class="num">${totDifHtml}</td>
 
                         <td class="num"><span class="badge ${totBadgeClass}">${totCumpl.toFixed(1)} %</span></td>
-
                     </tr>
-
                 `;
-
             }
-
+            applyParetoOverlay(thead, tbody, tfoot, regCard, rows, isEfectividad ? 'VALOR_NOMINAL_APROBADO' : 'VALOR_NOMINAL', cruceParetoState.ant, 'regionales');
         }
-
-
 
         function sortAntCruceZona(col) {
 
@@ -203210,16 +203343,11 @@ const RITMO_DIARIO_DATA = {"act":{"label":"Diciembre 2026","fecha_ini":"2026-12-
                         <td class="num">${totDifHtml}</td>
 
                         <td class="num"><span class="badge ${totBadgeClass}">${totCumpl.toFixed(1)} %</span></td>
-
                     </tr>
-
                 `;
-
             }
-
+            applyParetoOverlay(thead, tbody, tfoot, zonaCard, rows, isEfectividad ? 'VALOR_NOMINAL_APROBADO' : 'VALOR_NOMINAL', cruceParetoState.ant, 'zonas');
         }
-
-
 
         // =======================================================
 
