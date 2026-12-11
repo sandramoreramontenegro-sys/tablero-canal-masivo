@@ -228979,24 +228979,24 @@ function renderCoordinadoresDashboard() {
             const bg = isSel ? '#eff6ff' : (c.cant_pend_tot === 0 ? '#f8fafc' : (idx % 2 === 0 ? '#ffffff' : '#fffaf9'));
             return `
                 <tr style="background: ${bg}; border-bottom: 1px solid #e2e8f0;">
-                    <td style="padding: 8px 8px; text-align: center; color: #64748b; font-weight: 700;">${idx + 1}</td>
-                    <td style="padding: 8px 10px;">
-                        <div style="font-weight: 800; color: #0f172a; font-size: 0.83rem;">${radEsc(c.nom)}</div>
-                        <div style="font-size: 0.70rem; color: #64748b;">📍 ${radEsc(c.zona)} · 👤 ${radEsc(c.dir)}</div>
+                    <td style="padding: 5px 8px; text-align: center; color: #64748b; font-weight: 700;">${idx + 1}</td>
+                    <td style="padding: 5px 10px; line-height: 1.2;">
+                        <div style="font-weight: 800; color: #0f172a; font-size: 0.82rem;">${radEsc(c.nom)}</div>
+                        <div style="font-size: 0.68rem; color: #64748b;">📍 ${radEsc(c.zona)} · 👤 ${radEsc(c.dir)}</div>
                     </td>
-                    <td style="padding: 8px 10px; text-align: center; background: ${c.cant_pv > 0 ? '#fffbeb' : 'transparent'};">
-                        <div style="font-weight: 900; color: ${c.cant_pv > 0 ? '#b45309' : '#94a3b8'}; font-size: 0.88rem;">${c.cant_pv}</div>
-                        <div style="font-size: 0.72rem; font-weight: 700; color: ${c.cant_pv > 0 ? '#92400e' : '#94a3b8'};">${radMoney(c.nom_pv)}</div>
+                    <td style="padding: 5px 10px; text-align: center; line-height: 1.2; background: ${c.cant_pv > 0 ? '#fffbeb' : 'transparent'};">
+                        <div style="font-weight: 900; color: ${c.cant_pv > 0 ? '#b45309' : '#94a3b8'}; font-size: 0.85rem;">${c.cant_pv}</div>
+                        <div style="font-size: 0.70rem; font-weight: 700; color: ${c.cant_pv > 0 ? '#92400e' : '#94a3b8'};">${radMoney(c.nom_pv)}</div>
                     </td>
-                    <td style="padding: 8px 10px; text-align: center; background: ${c.cant_bor > 0 ? '#fef2f2' : 'transparent'};">
-                        <div style="font-weight: 900; color: ${c.cant_bor > 0 ? '#b91c1c' : '#94a3b8'}; font-size: 0.88rem;">${c.cant_bor}</div>
-                        <div style="font-size: 0.72rem; font-weight: 700; color: ${c.cant_bor > 0 ? '#991b1b' : '#94a3b8'};">${radMoney(c.nom_bor)}</div>
+                    <td style="padding: 5px 10px; text-align: center; line-height: 1.2; background: ${c.cant_bor > 0 ? '#fef2f2' : 'transparent'};">
+                        <div style="font-weight: 900; color: ${c.cant_bor > 0 ? '#b91c1c' : '#94a3b8'}; font-size: 0.85rem;">${c.cant_bor}</div>
+                        <div style="font-size: 0.70rem; font-weight: 700; color: ${c.cant_bor > 0 ? '#991b1b' : '#94a3b8'};">${radMoney(c.nom_bor)}</div>
                     </td>
-                    <td style="padding: 8px 10px; text-align: center; background: ${c.cant_pend_tot > 0 ? '#fee2e2' : '#f0fdf4'};">
-                        <div style="font-weight: 900; color: ${c.cant_pend_tot > 0 ? '#991b1b' : '#16a34a'}; font-size: 0.90rem;">${c.cant_pend_tot} ${c.cant_pend_tot === 0 ? '✅' : ''}</div>
-                        <div style="font-size: 0.73rem; font-weight: 800; color: ${c.cant_pend_tot > 0 ? '#7f1d1d' : '#15803d'};">${radMoney(c.nom_pend_tot)}</div>
+                    <td style="padding: 5px 10px; text-align: center; line-height: 1.2; background: ${c.cant_pend_tot > 0 ? '#fee2e2' : '#f0fdf4'};">
+                        <div style="font-weight: 900; color: ${c.cant_pend_tot > 0 ? '#991b1b' : '#16a34a'}; font-size: 0.87rem;">${c.cant_pend_tot} ${c.cant_pend_tot === 0 ? '✅' : ''}</div>
+                        <div style="font-size: 0.71rem; font-weight: 800; color: ${c.cant_pend_tot > 0 ? '#7f1d1d' : '#15803d'};">${radMoney(c.nom_pend_tot)}</div>
                     </td>
-                    <td style="padding: 8px 8px; text-align: center; white-space: nowrap;">
+                    <td style="padding: 5px 8px; text-align: center; white-space: nowrap;">
                         ${c.cant_pend_tot > 0 ? `
                             <div style="display: inline-flex; gap: 5px; flex-wrap: wrap; justify-content: center;">
                                 <button type="button" onclick="focusCoordPendDetalle('${safeC}')" style="padding: 4px 9px; border-radius: 6px; border: 1px solid #2563eb; background: ${isSel ? '#1d4ed8' : '#eff6ff'}; color: ${isSel ? '#ffffff' : '#1d4ed8'}; font-size: 0.72rem; font-weight: 800; cursor: pointer;">👁️ ${isSel ? 'Filtrado' : 'Ver'}</button>
@@ -229076,12 +229076,12 @@ function renderCoordinadoresDashboard() {
                         <button type="button" onclick="copiarCoordPendientesWhatsApp(null, this)" style="padding: 7px 13px; border-radius: 8px; border: 1.5px solid #2563eb; background: #eff6ff; color: #1d4ed8; font-size: 0.77rem; font-weight: 800; cursor: pointer;">📋 Copiar Resumen WhatsApp</button>
                     </div>
                 </div>
-                <div style="overflow-x: auto; max-height: 420px; overflow-y: auto;">
-                    <table style="width: 100%; border-collapse: collapse; font-size: 0.81rem;">
-                        <thead style="position: sticky; top: 0; z-index: 3;">
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.80rem;">
+                        <thead>
                             <tr style="background: #1B365D; color: #ffffff;">
-                                <th style="padding: 9px 8px; text-align: center; width: 34px;">#</th>
-                                <th onclick="sortCoordPend('nom')" style="padding: 9px 10px; text-align: left; cursor: pointer;">Coordinador / Zona / Director ↕</th>
+                                <th style="padding: 7px 8px; text-align: center; width: 34px;">#</th>
+                                <th onclick="sortCoordPend('nom')" style="padding: 7px 10px; text-align: left; cursor: pointer;">Coordinador / Zona / Director ↕</th>
                                 <th onclick="sortCoordPend('nom_pv')" style="padding: 9px 10px; text-align: center; cursor: pointer; background: #b45309;">⏳ Pend. Validación ↕</th>
                                 <th onclick="sortCoordPend('nom_bor')" style="padding: 9px 10px; text-align: center; cursor: pointer; background: #b91c1c;">📝 Borrador ↕</th>
                                 <th onclick="sortCoordPend('nom_pend_tot')" style="padding: 9px 10px; text-align: center; cursor: pointer; background: #7f1d1d;">🚨 Total Pendiente ↕</th>
