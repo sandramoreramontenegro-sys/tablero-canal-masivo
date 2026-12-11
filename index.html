@@ -228516,11 +228516,11 @@ function getFilteredCoordPendientes(onlyCoordName) {
     return list.filter(x => {
         if (!coordState.showSinCoord && x.es_sin_coord) return false;
         if (coordState.director !== 'ALL' && x.dir !== coordState.director) return false;
+        if (coordState.pendStatus !== 'ALL' && x.st_key !== coordState.pendStatus) return false;
         if (onlyCoordName) {
             if (x.coord !== onlyCoordName) return false;
         } else {
             if (coordState.pendCoord !== 'ALL' && x.coord !== coordState.pendCoord) return false;
-            if (coordState.pendStatus !== 'ALL' && x.st_key !== coordState.pendStatus) return false;
             if (q) {
                 const hay = radNorm(x.coord + ' ' + x.asesor + ' ' + x.ced_a + ' ' + x.ct + ' ' + x.cl + ' ' + x.cc + ' ' + x.zona + ' ' + x.st + ' ' + x.nov);
                 if (!hay.includes(q)) return false;
@@ -228566,17 +228566,18 @@ function descargarCoordPendientesCSV(onlyCoordName) {
     URL.revokeObjectURL(url);
 }
 
-function copiarCoordPendientesWhatsApp(onlyCoordName, btnEl) {
+function buildCoordPendientesWhatsAppText(onlyCoordName) {
     const rows = getFilteredCoordPendientes(onlyCoordName || null);
-    if (!rows.length) {
-        alert('No hay ventas en Pendiente de validación o Borrador para copiar.');
-        return;
-    }
+    if (!rows.length) return '';
+
     const perTitle = coordState.period === 'act' ? 'MES ACTUAL' : 'MES ANTERIOR';
     const pvRows = rows.filter(r => r.st_key === 'PEND_VAL');
     const borRows = rows.filter(r => r.st_key === 'BORRADOR');
     const pvNom = pvRows.reduce((s, x) => s + x.n, 0);
     const borNom = borRows.reduce((s, x) => s + x.n, 0);
+
+    const onlyPv = (coordState.pendStatus === 'PEND_VAL') || (pvRows.length > 0 && borRows.length === 0);
+    const onlyBor = (coordState.pendStatus === 'BORRADOR') || (borRows.length > 0 && pvRows.length === 0);
 
     const byCoord = {};
     rows.forEach(r => {
@@ -228584,10 +228585,19 @@ function copiarCoordPendientesWhatsApp(onlyCoordName, btnEl) {
         byCoord[r.coord].items.push(r);
     });
 
-    let txt = `⚠️ *SEGUIMIENTO COORDINADORES — PEND. VALIDACIÓN Y BORRADOR (${perTitle})*\n`;
-    txt += `⏳ Pendiente de validación: *${pvRows.length} venta(s)* · *${radMoney(pvNom)}*\n`;
-    txt += `📝 En Borrador: *${borRows.length} venta(s)* · *${radMoney(borNom)}*\n`;
-    txt += `📊 Total por gestionar: *${rows.length} venta(s)* · *${radMoney(pvNom + borNom)}*\n`;
+    let txt = '';
+    if (onlyPv) {
+        txt += `⏳ *SEGUIMIENTO COORDINADORES — PENDIENTE DE VALIDACIÓN (${perTitle})*\n`;
+        txt += `⏳ Pendiente de validación: *${pvRows.length} venta(s)* · *${radMoney(pvNom)}*\n`;
+    } else if (onlyBor) {
+        txt += `📝 *SEGUIMIENTO COORDINADORES — VENTAS EN BORRADOR (${perTitle})*\n`;
+        txt += `📝 En Borrador: *${borRows.length} venta(s)* · *${radMoney(borNom)}*\n`;
+    } else {
+        txt += `⚠️ *SEGUIMIENTO COORDINADORES — PEND. VALIDACIÓN Y BORRADOR (${perTitle})*\n`;
+        txt += `⏳ Pendiente de validación: *${pvRows.length} venta(s)* · *${radMoney(pvNom)}*\n`;
+        txt += `📝 En Borrador: *${borRows.length} venta(s)* · *${radMoney(borNom)}*\n`;
+        txt += `📊 Total por gestionar: *${rows.length} venta(s)* · *${radMoney(pvNom + borNom)}*\n`;
+    }
     txt += `━━━━━━━━━━━━━━━━━━━━\n`;
 
     Object.keys(byCoord).sort().forEach(cName => {
@@ -228597,12 +228607,22 @@ function copiarCoordPendientesWhatsApp(onlyCoordName, btnEl) {
         txt += `   _${g.items.length} venta(s) · ${radMoney(sumC)}_\n`;
         g.items.forEach((c, idx) => {
             const stIcon = c.st_key === 'PEND_VAL' ? '⏳' : '📝';
-            txt += `   ${idx + 1}. ${stIcon} *${c.st}* | *Contrato:* ${c.ct} | *${radMoney(c.n)}*\n`;
+            txt += `   ${idx + 1}. ${stIcon} *${c.st}* | *Contrato:* ${c.ct} | *${radMoney(c.n)}*${c.f ? ` (${c.f})` : ''}\n`;
             txt += `      Asesor: *${c.asesor}* | Cliente: ${c.cl} (Cel: ${c.cel})\n`;
             if (c.nov) txt += `      Motivo: ${c.nov}\n`;
         });
     });
 
+    return txt;
+}
+
+function copiarCoordPendientesWhatsApp(onlyCoordName, btnEl) {
+    const txt = buildCoordPendientesWhatsAppText(onlyCoordName || null);
+    if (!txt) {
+        const stLbl = coordState.pendStatus === 'PEND_VAL' ? 'Pendiente de validación' : (coordState.pendStatus === 'BORRADOR' ? 'Borrador' : 'Pendiente de validación o Borrador');
+        alert(`No hay ventas en ${stLbl} con los filtros actuales.`);
+        return;
+    }
     const markOk = () => {
         if (btnEl) {
             const orig = btnEl.innerHTML;
@@ -228615,6 +228635,38 @@ function copiarCoordPendientesWhatsApp(onlyCoordName, btnEl) {
     } else {
         fallbackCopyText(txt);
         markOk();
+    }
+}
+
+function enviarCoordPendientesWhatsApp(onlyCoordName, btnEl) {
+    const txt = buildCoordPendientesWhatsAppText(onlyCoordName || null);
+    if (!txt) {
+        const stLbl = coordState.pendStatus === 'PEND_VAL' ? 'Pendiente de validación' : (coordState.pendStatus === 'BORRADOR' ? 'Borrador' : 'Pendiente de validación o Borrador');
+        alert(`No hay ventas en ${stLbl} con los filtros actuales.`);
+        return;
+    }
+    // Copiar también al portapapeles como respaldo (útil si el listado es muy largo)
+    try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).catch(() => { fallbackCopyText(txt); });
+        } else {
+            fallbackCopyText(txt);
+        }
+    } catch (e) {}
+
+    const encoded = encodeURIComponent(txt);
+    if (encoded.length <= 4200) {
+        window.open('https://api.whatsapp.com/send?text=' + encoded, '_blank', 'noopener');
+    } else {
+        // Si supera el límite de URL del navegador, abrimos WhatsApp y el texto completo queda listo para Ctrl+V
+        window.open('https://web.whatsapp.com/', '_blank', 'noopener');
+        alert('El listado filtrado es extenso y ya quedó COPIADO completo al portapapeles. Solo selecciona el chat del coordinador en WhatsApp y presiona Ctrl + V para pegarlo completo.');
+    }
+
+    if (btnEl) {
+        const orig = btnEl.innerHTML;
+        btnEl.innerHTML = '✅ Abriendo WA...';
+        setTimeout(() => { btnEl.innerHTML = orig; }, 2200);
     }
 }
 
@@ -228907,7 +228959,8 @@ function renderCoordinadoresDashboard() {
                             <div style="display: inline-flex; gap: 5px; flex-wrap: wrap; justify-content: center;">
                                 <button type="button" onclick="focusCoordPendDetalle('${safeC}')" style="padding: 4px 9px; border-radius: 6px; border: 1px solid #2563eb; background: ${isSel ? '#1d4ed8' : '#eff6ff'}; color: ${isSel ? '#ffffff' : '#1d4ed8'}; font-size: 0.72rem; font-weight: 800; cursor: pointer;">👁️ ${isSel ? 'Filtrado' : 'Ver'}</button>
                                 <button type="button" onclick="descargarCoordPendientesCSV('${safeC}')" style="padding: 4px 9px; border-radius: 6px; border: 1px solid #059669; background: #ecfdf5; color: #047857; font-size: 0.72rem; font-weight: 800; cursor: pointer;">📥 Excel</button>
-                                <button type="button" onclick="copiarCoordPendientesWhatsApp('${safeC}', this)" style="padding: 4px 9px; border-radius: 6px; border: 1px solid #7c3aed; background: #f5f3ff; color: #5b21b6; font-size: 0.72rem; font-weight: 800; cursor: pointer;">📋 WhatsApp</button>
+                                <button type="button" onclick="copiarCoordPendientesWhatsApp('${safeC}', this)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #16a34a; background: #f0fdf4; color: #15803d; font-size: 0.72rem; font-weight: 800; cursor: pointer;" title="Copiar listado para WhatsApp">📋 Copiar</button>
+                                <button type="button" onclick="enviarCoordPendientesWhatsApp('${safeC}', this)" style="padding: 4px 8px; border-radius: 6px; border: none; background: #25D366; color: #ffffff; font-size: 0.72rem; font-weight: 800; cursor: pointer;" title="Enviar directamente por WhatsApp">💬 WhatsApp</button>
                             </div>
                         ` : `<span style="font-size: 0.72rem; color: #16a34a; font-weight: 700;">Al día</span>`}
                     </td>
@@ -229027,6 +229080,8 @@ function renderCoordinadoresDashboard() {
                         </select>
                         <input type="text" value="${radEsc(coordState.pendSearch)}" onchange="setCoordState('pendSearch', this.value)" placeholder="🔍 Buscar asesor, contrato o cliente..." style="padding: 7px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.79rem; min-width: 200px;">
                         <button type="button" onclick="descargarCoordPendientesCSV(null)" style="padding: 7px 13px; border-radius: 8px; border: none; background: #059669; color: #ffffff; font-size: 0.77rem; font-weight: 800; cursor: pointer;">📥 Excel Filtrado (.csv)</button>
+                        <button type="button" onclick="copiarCoordPendientesWhatsApp(null, this)" style="padding: 7px 12px; border-radius: 8px; border: 1.5px solid #16a34a; background: #f0fdf4; color: #15803d; font-size: 0.77rem; font-weight: 800; cursor: pointer;" title="Copiar listado filtrado al portapapeles">📋 Copiar WA</button>
+                        <button type="button" onclick="enviarCoordPendientesWhatsApp(null, this)" style="padding: 7px 13px; border-radius: 8px; border: none; background: linear-gradient(135deg, #25D366, #128C7E); color: #ffffff; font-size: 0.77rem; font-weight: 800; cursor: pointer; box-shadow: 0 2px 6px rgba(18, 140, 126, 0.28);" title="Abrir WhatsApp con el listado filtrado listo para enviar">💬 Enviar por WhatsApp</button>
                     </div>
                 </div>
                 <div style="overflow-x: auto; max-height: 540px; overflow-y: auto;">
@@ -229072,6 +229127,7 @@ window.focusCoordPendDetalle = focusCoordPendDetalle;
 window.descargarCoordCumplCSV = descargarCoordCumplCSV;
 window.descargarCoordPendientesCSV = descargarCoordPendientesCSV;
 window.copiarCoordPendientesWhatsApp = copiarCoordPendientesWhatsApp;
+window.enviarCoordPendientesWhatsApp = enviarCoordPendientesWhatsApp;
 
 
 
